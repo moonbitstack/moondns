@@ -1,12 +1,199 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonbitstack/CHANGE-ME"
+package "moonbitstack/moondns"
+
+import {
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/debug",
+  "moonbitstack/moonip",
+}
 
 // Values
-pub fn greet(StringView) -> String
+pub fn decode_name(BytesView, Int32, Limits) -> (Name, Int32) raise Refused
+
+pub fn encode_tcp_frame(Message, compress? : Bool) -> Bytes raise Refused
 
 // Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  Truncated(offset~ : Int32, need~ : Int32, avail~ : Int32)
+  CompressionLoop(offset~ : Int32, target~ : Int32)
+  ForwardPointer(offset~ : Int32, target~ : Int32)
+  LabelTooLong(Int32)
+  NameTooLong(Int32)
+  InvalidDomain(String)
+  InvalidRData(rtype~ : Int32, reason~ : String)
+  TrailingBytes(Int32)
+  Exceeded(kind~ : String, limit~ : Int32, got~ : Int32)
+}
+pub impl Show for Refused
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct EdnsOption {
+  code : Int32
+  data : Bytes
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Header {
+  id : Int32
+  qr : Bool
+  opcode : Opcode
+  aa : Bool
+  tc : Bool
+  rd : Bool
+  ra : Bool
+  z : Bool
+  ad : Bool
+  cd : Bool
+  rcode : RCode
+  qdcount : Int32
+  ancount : Int32
+  nscount : Int32
+  arcount : Int32
+}
+pub fn Header::query(id~ : Int32, rd? : Bool) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Limits {
+  max_questions : Int32
+  max_records : Int32
+  max_name_wire_bytes : Int32
+  max_pointer_hops : Int32
+  max_frame_bytes : Int32
+}
+pub fn Limits::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Message {
+  header : Header
+  questions : Array[Question]
+  answers : Array[ResourceRecord]
+  authorities : Array[ResourceRecord]
+  additionals : Array[ResourceRecord]
+}
+pub fn Message::decode(BytesView, limits? : Limits) -> Self raise Refused
+pub fn Message::encode(Self, compress? : Bool) -> Bytes raise Refused
+pub fn Message::query(id~ : Int32, Name, RecordType, rd? : Bool, edns_udp_size? : Int32) -> Self
+
+#derive(Eq, @debug.Debug)
+pub struct Name {
+  // private fields
+}
+pub fn Name::encode(Self, @buffer.Buffer, NameCompressor?, base_offset? : Int32) -> Unit
+pub fn Name::labels(Self) -> ArrayView[String]
+pub fn Name::parse(StringView, idna? : Bool) -> Self raise Refused
+pub fn Name::root() -> Self
+pub fn Name::to_ascii(Self) -> String
+pub fn Name::wire_len(Self) -> Int32
+pub impl Show for Name
+
+pub struct NameCompressor {
+  // private fields
+}
+pub fn NameCompressor::new() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Opcode {
+  Query
+  IQuery
+  Status
+  Notify
+  Update
+  Other(Int32)
+}
+pub fn Opcode::from_int(Int32) -> Self
+pub fn Opcode::to_int(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Question {
+  name : Name
+  qtype : RecordType
+  qclass : RecordClass
+  unicast_response : Bool
+}
+pub fn Question::new(Name, RecordType, qclass? : RecordClass, unicast_response? : Bool) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RCode {
+  NoError
+  FormErr
+  ServFail
+  NXDomain
+  NotImpl
+  RefusedCode
+  YXDomain
+  YXRRSet
+  NXRRSet
+  NotAuth
+  NotZone
+  BadVersOrSig
+  Other(Int32)
+}
+pub fn RCode::from_int(Int32) -> Self
+pub fn RCode::to_int(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RData {
+  A(@moonip.Addr)
+  AAAA(@moonip.Addr)
+  CNAME(Name)
+  NS(Name)
+  PTR(Name)
+  MX(preference~ : Int32, exchange~ : Name)
+  TXT(Array[Bytes])
+  SRV(priority~ : Int32, weight~ : Int32, port~ : Int32, target~ : Name)
+  SOA(mname~ : Name, rname~ : Name, serial~ : UInt32, refresh~ : Int32, retry~ : Int32, expire~ : Int32, minimum~ : UInt32)
+  OPT(udp_payload_size~ : Int32, extended_rcode~ : Int32, version~ : Int32, dnssec_ok~ : Bool, options~ : Array[EdnsOption])
+  Unknown(rtype~ : Int32, data~ : Bytes)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RecordClass {
+  IN
+  CS
+  CH
+  HS
+  ANY
+  Unknown(Int32)
+}
+pub fn RecordClass::from_u16(Int32) -> Self
+pub fn RecordClass::to_u16(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RecordType {
+  A
+  NS
+  CNAME
+  SOA
+  PTR
+  MX
+  TXT
+  AAAA
+  SRV
+  OPT
+  HTTPS
+  ANY
+  Unknown(Int32)
+}
+pub fn RecordType::from_u16(Int32) -> Self
+pub fn RecordType::to_u16(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ResourceRecord {
+  name : Name
+  rtype : RecordType
+  rclass : RecordClass
+  cache_flush : Bool
+  ttl : UInt32
+  rdata : RData
+}
+
+pub struct TcpFrameDecoder {
+  // private fields
+}
+pub fn TcpFrameDecoder::new(limits? : Limits) -> Self
+pub fn TcpFrameDecoder::push(Self, BytesView) -> Array[Message] raise Refused
 
 // Type aliases
 

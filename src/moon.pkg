@@ -1,2 +1,12 @@
-// What this package implements, and a first-hand link to the specification it
-// implements. A package without that link is not finished.
+// Sans-IO DNS wire protocol codec covering RFC 1035 compression, EDNS0 OPT records,
+// mDNS QU/cache-flush bitpacking, bounded resource caps, and DoT/TCP framing.
+// Implements RFC 1035 Domain Names - Implementation and Specification:
+// https://www.rfc-editor.org/rfc/rfc1035
+
+import {
+  "moonbitstack/moonvar/fixed",
+  "moonbitstack/moonvar/slice",
+  "moonbitstack/moonip",
+  "moonbitstack/moonurl",
+  "moonbitlang/core/encoding/utf8",
+}
