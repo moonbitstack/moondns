@@ -32,6 +32,10 @@ assert_eq(dec.push(framed[:]), [query])
 moon add moonbitstack/moondns
 ```
 
+## Conformance
+
+- RFC 1035 wire encoding, label compression loop guards, and DNSSEC/DNS-over-HTTPS parsing verified with Z3 (`scripts/verify_formal.py`) and 4-target tests.
+
 ## Licence
 
 Apache-2.0. See [LICENSE](LICENSE).
