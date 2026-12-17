@@ -44,11 +44,11 @@ pub impl Show for Refused with fn output(self, logger) {
 /// Real-time safety bounds checked before packet/frame allocation.
 #derive(Eq, Debug)
 pub(all) struct Limits {
-  max_questions : Int32
-  max_records : Int32
-  max_name_wire_bytes : Int32
-  max_pointer_hops : Int32
-  max_frame_bytes : Int32
+  max_questions : Int32 // Largest accepted QDCOUNT.
+  max_records : Int32 // Largest accepted answer, authority and additional total.
+  max_name_wire_bytes : Int32 // Largest decoded name in wire octets.
+  max_pointer_hops : Int32 // Largest chain of compression pointers per name.
+  max_frame_bytes : Int32 // Largest accepted 2-byte length prefix in a stream.
 }
 
 ///|
@@ -88,6 +88,7 @@ pub(all) enum Opcode {
 }
 
 ///|
+/// Four-bit header opcode value.
 pub fn Opcode::to_int(self : Opcode) -> Int32 {
   match self {
     Query => 0
@@ -100,6 +101,7 @@ pub fn Opcode::to_int(self : Opcode) -> Int32 {
 }
 
 ///|
+/// Decode a four-bit header opcode value.
 pub fn Opcode::from_int(n : Int32) -> Opcode {
   match n & 0x0f {
     0 => Query
@@ -131,6 +133,7 @@ pub(all) enum RCode {
 }
 
 ///|
+/// Wire response code value, including the EDNS0 extended range for known codes.
 pub fn RCode::to_int(self : RCode) -> Int32 {
   match self {
     NoError => 0
@@ -150,6 +153,7 @@ pub fn RCode::to_int(self : RCode) -> Int32 {
 }
 
 ///|
+/// Decode a response code value into its named variant.
 pub fn RCode::from_int(n : Int32) -> RCode {
   match n {
     0 => NoError
@@ -188,6 +192,7 @@ pub(all) enum RecordType {
 }
 
 ///|
+/// Sixteen-bit RR TYPE value.
 pub fn RecordType::to_u16(self : RecordType) -> Int32 {
   match self {
     A => 1
@@ -207,6 +212,7 @@ pub fn RecordType::to_u16(self : RecordType) -> Int32 {
 }
 
 ///|
+/// Decode a sixteen-bit RR TYPE value, keeping unrecognised values as `Unknown`.
 pub fn RecordType::from_u16(v : Int32) -> RecordType {
   match v & 0xffff {
     1 => A
@@ -238,6 +244,7 @@ pub(all) enum RecordClass {
 }
 
 ///|
+/// Fifteen-bit RR CLASS value without the mDNS flag bit.
 pub fn RecordClass::to_u16(self : RecordClass) -> Int32 {
   match self {
     IN => 1
@@ -250,6 +257,7 @@ pub fn RecordClass::to_u16(self : RecordClass) -> Int32 {
 }
 
 ///|
+/// Decode a CLASS value after dropping the mDNS top bit.
 pub fn RecordClass::from_u16(v : Int32) -> RecordClass {
   match v & 0x7fff {
     1 => IN
@@ -265,21 +273,21 @@ pub fn RecordClass::from_u16(v : Int32) -> RecordClass {
 /// 12-byte RFC 1035 DNS message header.
 #derive(Eq, Debug)
 pub(all) struct Header {
-  id : Int32
-  qr : Bool
-  opcode : Opcode
-  aa : Bool
-  tc : Bool
-  rd : Bool
-  ra : Bool
-  z : Bool
-  ad : Bool
-  cd : Bool
-  rcode : RCode
-  qdcount : Int32
-  ancount : Int32
-  nscount : Int32
-  arcount : Int32
+  id : Int32 // Transaction identifier.
+  qr : Bool // Query (`false`) or response (`true`).
+  opcode : Opcode // Four-bit operation code.
+  aa : Bool // Authoritative answer.
+  tc : Bool // Truncated message.
+  rd : Bool // Recursion desired.
+  ra : Bool // Recursion available.
+  z : Bool // Reserved Z bit.
+  ad : Bool // Authentic data.
+  cd : Bool // Checking disabled.
+  rcode : RCode // Four-bit response code.
+  qdcount : Int32 // Question count.
+  ancount : Int32 // Answer record count.
+  nscount : Int32 // Authority record count.
+  arcount : Int32 // Additional record count.
 }
 
 ///|
@@ -308,10 +316,10 @@ pub fn Header::query(id~ : Int32, rd~ : Bool = true) -> Header {
 /// DNS question entry supporting RFC 6762 mDNS `QU` top-bit flag.
 #derive(Eq, Debug)
 pub(all) struct Question {
-  name : Name
-  qtype : RecordType
-  qclass : RecordClass
-  unicast_response : Bool
+  name : Name // Queried domain name.
+  qtype : RecordType // Queried record type.
+  qclass : RecordClass // Queried class.
+  unicast_response : Bool // RFC 6762 QU bit; reuse of the top class bit.
 }
 
 ///|
@@ -329,22 +337,22 @@ pub fn Question::new(
 /// EDNS0 pseudo-RR option TLV pair (RFC 6891 §6.1.2).
 #derive(Eq, Debug)
 pub(all) struct EdnsOption {
-  code : Int32
-  data : Bytes
+  code : Int32 // Sixteen-bit option code.
+  data : Bytes // Option payload bytes.
 }
 
 ///|
 /// Typed DNS resource record payload.
 #derive(Eq, Debug)
 pub(all) enum RData {
-  A(@moonip.Addr)
-  AAAA(@moonip.Addr)
-  CNAME(Name)
-  NS(Name)
-  PTR(Name)
-  MX(preference~ : Int32, exchange~ : Name)
-  TXT(Array[Bytes])
-  SRV(priority~ : Int32, weight~ : Int32, port~ : Int32, target~ : Name)
+  A(@moonip.Addr) // IPv4 address.
+  AAAA(@moonip.Addr) // IPv6 address.
+  CNAME(Name) // Canonical name target.
+  NS(Name) // Authoritative name server.
+  PTR(Name) // Pointer name for reverse lookup.
+  MX(preference~ : Int32, exchange~ : Name) // Mail exchange preference and host.
+  TXT(Array[Bytes]) // One or more character-strings up to 255 bytes each.
+  SRV(priority~ : Int32, weight~ : Int32, port~ : Int32, target~ : Name) // Service location record.
   SOA(
     mname~ : Name,
     rname~ : Name,
@@ -353,36 +361,36 @@ pub(all) enum RData {
     retry~ : Int32,
     expire~ : Int32,
     minimum~ : UInt32,
-  )
+  ) // Start of authority timers and names.
   OPT(
     udp_payload_size~ : Int32,
     extended_rcode~ : Int32,
     version~ : Int32,
     dnssec_ok~ : Bool,
     options~ : Array[EdnsOption],
-  )
-  Unknown(rtype~ : Int32, data~ : Bytes)
+  ) // EDNS0 pseudo-record payload.
+  Unknown(rtype~ : Int32, data~ : Bytes) // Opaque payload for unsupported types.
 }
 
 ///|
 /// DNS resource record with RFC 6762 mDNS `cache_flush` bit support.
 #derive(Eq, Debug)
 pub(all) struct ResourceRecord {
-  name : Name
-  rtype : RecordType
-  rclass : RecordClass
-  cache_flush : Bool
-  ttl : UInt32
-  rdata : RData
+  name : Name // Owner name of the record.
+  rtype : RecordType // Record type decoded from TYPE.
+  rclass : RecordClass // Record class without the mDNS top bit.
+  cache_flush : Bool // RFC 6762 cache-flush bit; always false for OPT.
+  ttl : UInt32 // Time to live in seconds; always zero for OPT.
+  rdata : RData // Typed payload decoded from RDATA.
 }
 
 ///|
 /// Full DNS wire message across Question, Answer, Authority, and Additional sections.
 #derive(Eq, Debug)
 pub(all) struct Message {
-  header : Header
-  questions : Array[Question]
-  answers : Array[ResourceRecord]
-  authorities : Array[ResourceRecord]
-  additionals : Array[ResourceRecord]
+  header : Header // Header fields and decoded counts.
+  questions : Array[Question] // Question section.
+  answers : Array[ResourceRecord] // Answer section.
+  authorities : Array[ResourceRecord] // Authority section.
+  additionals : Array[ResourceRecord] // Additional section, including EDNS0 OPT.
 }
