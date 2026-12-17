@@ -130,8 +130,10 @@ def check_assets() -> None:
     require('xmlns="http://www.w3.org/2000/svg"' in logo, "logo.svg: missing xmlns")
     require("viewBox=" in logo, "logo.svg: missing viewBox")
     require("<path" in logo, "logo.svg: missing vector path")
-    require("<rect" not in logo, "logo.svg: must not use a box container")
+    visible = re.sub(r"<defs>.*?</defs>", "", logo, flags=re.S)
+    require("<rect" not in visible, "logo.svg: must not use a box container")
     require("<image" not in logo, "logo.svg: must be vector shapes only")
+    require("stroke-width=\"3.6\"" in logo, "logo.svg: stroke weight must match the network stack family")
 
     theme = read(ASSETS / "theme.js")
     for token in ("sessionStorage", "scheduled", "system", "prefers-color-scheme", "Intl.DateTimeFormat", "timeZone"):
