@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-theme-choice="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide — moondns</title>
+<meta name="description" content="A step-by-step guide to moondns: build and decode DNS queries, typed resource records, compression pointers, EDNS0, mDNS flags, bounds and TCP stream frames.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M56 19C47 10 31 8 20 17C8 27 8 45 21 53C35 61 52 54 56 39C58 30 53 23 45 21C35 18 27 25 24 34' fill='none' stroke='%23d9502f' stroke-width='6' stroke-linecap='round'/><path d='M24 34L32.5 32M24 34L26.5 25.5' fill='none' stroke='%23c99a3d' stroke-width='5' stroke-linecap='round'/></svg>" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the guide</a>
+
+<header class="masthead">
+  <div class="mast-top">
+    <a class="brand" href="./" aria-label="moondns home">
+      <img class="brand-mark" src="assets/logo.svg" alt="" width="42" height="42">
+      <span class="brand-word">moondns</span>
+      <span class="brand-sub">wire bureau</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="./index.html">Home</a>
+      <a href="./guide.html" aria-current="page">Guide</a>
+      <a href="./demo.html">Workbench</a>
+      <a href="./api.html">API</a>
+      <a class="nav-gh" href="https://github.com/moonbitstack/moondns" aria-label="Source on GitHub" title="GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      </a>
+    </nav>
+  </div>
+  <div class="utility">
+    <p class="ticker"><span class="ticker-stamp">Dispatch</span><span class="ticker-text">Operator's guide &middot; every snippet compiles and prints the output shown</span></p>
+    <div class="lamp" data-lamp>
+      <span class="lamp-label">Lamp</span>
+      <div class="lamp-keys" role="group" aria-label="Theme">
+        <button type="button" class="key" data-theme-set="system" aria-pressed="true">Auto</button>
+        <button type="button" class="key" data-theme-set="light" aria-pressed="false">Day</button>
+        <button type="button" class="key" data-theme-set="dark" aria-pressed="false">Night</button>
+        <button type="button" class="key" data-theme-set="scheduled" aria-pressed="false">Clock</button>
+      </div>
+      <label class="tz-field"><span>Zone</span><input class="tz-input" data-tz list="tz-zones" spellcheck="false" autocomplete="off" aria-label="IANA time zone"></label>
+    </div>
+  </div>
+</header>
+<datalist id="tz-zones"></datalist>
+
+<main id="main" class="frame">
+  <section class="page-head">
+    <div>
+      <span class="eyebrow">Operator's guide</span>
+      <h1 class="display">Read the tape,<br>then print your own.</h1>
+      <p class="lede">Six chapters from the first query to stream framing. Each example is checked against the package on every build, and each output block is the real printed result.</p>
+    </div>
+    <aside class="page-head-side">
+      <b>Before you start</b>
+      Install the package into a MoonBit module and import <code>@moondns</code>:
+      <div class="cmd">moon add moonbitstack/moondns</div>
+    </aside>
+  </section>
+
+  <div class="guide-layout">
+    <aside class="itinerary scroll" aria-label="Chapters">
+      <p class="itinerary-title">Chapters</p>
+      <ol>
+        <li><a href="#ch01"><b>01</b><span>Install and first query</span></a></li>
+        <li><a href="#ch02"><b>02</b><span>Build a response</span></a></li>
+        <li><a href="#ch03"><b>03</b><span>Names and pointers</span></a></li>
+        <li><a href="#ch04"><b>04</b><span>EDNS0 and mDNS</span></a></li>
+        <li><a href="#ch05"><b>05</b><span>Bounds and refusals</span></a></li>
+        <li><a href="#ch06"><b>06</b><span>TCP / DoT streams</span></a></li>
+        <li><a href="#ch07"><b>07</b><span>Wire reference</span></a></li>
+      </ol>
+    </aside>
+
+    <div class="guide-body">
+
+      <section class="chapter" id="ch01">
+        <header class="chapter-head"><span class="chapter-no">01</span><h2>Install and first query</h2></header>
+        <p>A query is a <code>Header</code>, one <code>Question</code>, and optionally an EDNS0 OPT record in the additional section. <code>Message::query</code> fills those in; <code>encode</code> writes the wire bytes; <code>decode</code> reads them back.</p>
+        <div class="run">
+          <div class="code-label"><span>MoonBit</span><span>query.mbt</span></div>
+          <pre class="code-block" data-lang="mbt"><code>let qname = @moondns.Name::parse("www.example.com")
+let first_query = @moondns.Message::query(id=0x1337, qname, @moondns.A, edns_udp_size=1232)
+let query_wire = first_query.encode()
+let query_back = @moondns.Message::decode(query_wire[:])
+println(query_back.header.id == 0x1337)
+println(query_back.questions[0].name.to_ascii())
+println(query_back.additionals[0].rtype == @moondns.OPT)
+println(query_wire.length())</code></pre>
+        </div>
+        <div class="output">
+          <div class="code-label"><span>Output</span></div>
+          <pre class="code-block out" data-lang="text"><code>true
+www.example.com
+true
+44</code></pre>
+        </div>
+        <p class="note"><b>Why 44 bytes?</b> Twelve header bytes, seventeen for the labels of <code>www.example.com</code>, four for QTYPE and QCLASS, and eleven for the empty OPT record (<code>udp_payload_size = 1232</code>).</p>
+      </section>
+
+      <section class="chapter" id="ch02">
+        <header class="chapter-head"><span class="chapter-no">02</span><h2>Build a response with typed records</h2></header>
+        <p>Every record payload is typed: <code>A</code> and <code>AAAA</code> hold an IP address, <code>CNAME</code>, <code>NS</code> and <code>PTR</code> hold a name, <code>MX</code> and <code>SRV</code> carry their numeric fields, and <code>TXT</code> keeps its array of character-strings. Encoding a response compresses repeated suffixes automatically.</p>
+        <div class="run">
+          <div class="code-label"><span>MoonBit</span><span>response.mbt</span></div>
+          <pre class="code-block" data-lang="mbt"><code>let origin = @moondns.Name::parse("example.com")
+let host = @moondns.Name::parse("www.example.com")
+let answer : @moondns.Message = {
+  header: {
+    ..@moondns.Header::query(id=0x4242, rd=true),
+    qr: true,
+    aa: true,
+    qdcount: 1,
+    ancount: 2,
+  },
+  questions: [@moondns.Question::new(host, @moondns.A)],
+  answers: [
+    {
+      name: host,
+      rtype: @moondns.CNAME,
+      rclass: @moondns.IN,
+      cache_flush: false,
+      ttl: 300U,
+      rdata: @moondns.CNAME(origin),
+    },
+    {
+      name: origin,
+      rtype: @moondns.A,
+      rclass: @moondns.IN,
+      cache_flush: false,
+      ttl: 60U,
+      rdata: @moondns.A(@moonip.Addr::v4(203, 0, 113, 10)),
+    },
+  ],
+  authorities: [],
+  additionals: [],
+}
+let answer_wire = answer.encode()
+let answer_back = @moondns.Message::decode(answer_wire[:])
+println(answer_wire.length())
+println(answer_back.answers.length())
+match answer_back.answers[1].rdata {
+  @moondns.A(addr) => println(addr)
+  _ => println("unexpected")
+}</code></pre>
+        </div>
+        <div class="output">
+          <div class="code-label"><span>Output</span></div>
+          <pre class="code-block out" data-lang="text"><code>63
+2
+203.0.113.10</code></pre>
+        </div>
+        <p>Record types the codec does not decode, including HTTPS and other newer types, are stored in <code>RData::Unknown(rtype~, data~)</code> with their payload bytes unchanged.</p>
+      </section>
+
+      <section class="chapter" id="ch03">
+        <header class="chapter-head"><span class="chapter-no">03</span><h2>Names, IDNA and backward pointers</h2></header>
+        <p><code>Name::parse</code> trims a trailing dot, maps internationalised labels with IDNA, and rejects labels longer than 63 octets or names longer than 255 wire octets. A <code>NameCompressor</code> remembers suffixes already written so later names can point backward to them.</p>
+        <div class="run">
+          <div class="code-label"><span>MoonBit</span><span>names.mbt</span></div>
+          <pre class="code-block" data-lang="mbt"><code>let city = @moondns.Name::parse("München.example")
+println(city.to_ascii())
+let left = @moondns.Name::parse("www.example.com")
+let right = @moondns.Name::parse("mail.example.com")
+let name_buf = Buffer(capacity=32)
+let compressor = @moondns.NameCompressor::new()
+left.encode(name_buf, Some(compressor))
+right.encode(name_buf, Some(compressor))
+let packed = name_buf.to_bytes()
+let (first_name, second_at) = @moondns.decode_name(packed[:], 0, @moondns.Limits::default())
+let (second_name, packed_end) = @moondns.decode_name(packed[:], second_at, @moondns.Limits::default())
+println(first_name.to_ascii())
+println(second_name.to_ascii())
+println(packed.length())
+println(packed_end)</code></pre>
+        </div>
+        <div class="output">
+          <div class="code-label"><span>Output</span></div>
+          <pre class="code-block out" data-lang="text"><code>xn--mnchen-3ya.example
+www.example.com
+mail.example.com
+24
+24</code></pre>
+        </div>
+        <p>On decode, a pointer must always point to an earlier byte. A pointer to itself is refused with <code>CompressionLoop</code>; a pointer to a later byte raises <code>ForwardPointer</code>; a chain longer than the hop cap raises <code>Exceeded</code>.</p>
+        <div class="run">
+          <div class="code-label"><span>MoonBit</span><span>loop.mbt</span></div>
+          <pre class="code-block" data-lang="mbt"><code>let poisoned = b"\x00\x01\x01\x00\x00\x01\x00\x00\x00\x00\x00\x00\xc0\x0c\x00\x01\x00\x01"
+try {
+  let _ = @moondns.Message::decode(poisoned[:])
+  println("accepted")
+} catch {
+  @moondns.CompressionLoop(offset~, target~) =>
+    println("loop at \{offset} -> \{target}")
+  @moondns.ForwardPointer(offset~, target~) =>
+    println("forward at \{offset} -> \{target}")
+  _ => println("other refusal")
+}</code></pre>
+        </div>
+        <div class="output">
+          <div class="code-label"><span>Output</span></div>
+          <pre class="code-block out" data-lang="text"><code>loop at 12 -> 12</code></pre>
+        </div>
+      </section>
+
+      <section class="chapter" id="ch04">
+        <header class="chapter-head"><span class="chapter-no">04</span><h2>EDNS0 and mDNS flags</h2></header>
+        <p>An OPT record stores its UDP payload size in the CLASS field and its extended flags in TTL, so the 16-bit payload size survives intact. For multicast DNS, RFC 6762 reuses the top bit of the class field: QU on questions and cache-flush on ordinary records. Both bits round-trip beside EDNS0 without colliding.</p>
+        <div class="run">
+          <div class="code-label"><span>MoonBit</span><span>mdns.mbt</span></div>
+          <pre class="code-block" data-lang="mbt"><code>let service = @moondns.Name::parse("_http._tcp.local")
+let target = @moondns.Name::parse("printer.local")
+let opt_record : @moondns.ResourceRecord = {
+  name: @moondns.Name::root(),
+  rtype: @moondns.OPT,
+  rclass: @moondns.Unknown(4096),
+  cache_flush: false,
+  ttl: 0U,
+  rdata: @moondns.OPT(
+    udp_payload_size=4096,
+    extended_rcode=1,
+    version=0,
+    dnssec_ok=true,
+    options=[{ code: 10, data: b"\x01\x02\x03\x04\x05\x06\x07\x08" }],
+  ),
+}
+let mdns : @moondns.Message = {
+  header: {
+    ..@moondns.Header::query(id=0, rd=false),
+    qr: true,
+    aa: true,
+    qdcount: 1,
+    ancount: 1,
+    arcount: 1,
+  },
+  questions: [@moondns.Question::new(service, @moondns.PTR, unicast_response=true)],
+  answers: [
+    {
+      name: target,
+      rtype: @moondns.SRV,
+      rclass: @moondns.IN,
+      cache_flush: true,
+      ttl: 120U,
+      rdata: @moondns.SRV(priority=0, weight=5, port=8080, target~),
+    },
+  ],
+  authorities: [],
+  additionals: [opt_record],
+}
+let mdns_back = @moondns.Message::decode(mdns.encode()[:])
+println(mdns_back.questions[0].unicast_response)
+println(mdns_back.answers[0].cache_flush)
+match mdns_back.additionals[0].rdata {
+  @moondns.OPT(udp_payload_size~, extended_rcode~, dnssec_ok~, ..) =>
+    println("\{udp_payload_size} \{extended_rcode} \{dnssec_ok}")
+  _ => println("unexpected")
+}</code></pre>
+        </div>
+        <div class="output">
+          <div class="code-label"><span>Output</span></div>
+          <pre class="code-block out" data-lang="text"><code>true
+true
+4096 1 true</code></pre>
+        </div>
+      </section>
+
+      <section class="chapter" id="ch05">
+        <header class="chapter-head"><span class="chapter-no">05</span><h2>Bounds and typed refusals</h2></header>
+        <p><code>Limits</code> is checked while decoding, before any section array is sized. Every refusal is a variant of <code>Refused</code>, so callers can match on the exact cause instead of parsing an error string.</p>
+        <div class="run">
+          <div class="code-label"><span>MoonBit</span><span>bounds.mbt</span></div>
+          <pre class="code-block" data-lang="mbt"><code>let tight = { ..@moondns.Limits::default(), max_questions: 2 }
+let flood = b"\x00\x01\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00"
+try {
+  let _ = @moondns.Message::decode(flood[:], limits=tight)
+  println("accepted")
+} catch {
+  @moondns.Exceeded(kind~, limit~, got~) =>
+    println("\{kind}: \{got} > \{limit}")
+  _ => println("unexpected")
+}
+let bad_length = b"\x12\x34\x81\x80\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x00\x00\x3c\x00\x03\x01\x02\x03"
+try {
+  let _ = @moondns.Message::decode(bad_length[:])
+  println("accepted")
+} catch {
+  @moondns.InvalidRData(rtype~, reason~) =>
+    println("\{rtype}: \{reason}")
+  _ => println("unexpected")
+}</code></pre>
+        </div>
+        <div class="output">
+          <div class="code-label"><span>Output</span></div>
+          <pre class="code-block out" data-lang="text"><code>questions: 3 &gt; 2
+1: A RDLENGTH must be 4</code></pre>
+        </div>
+        <div class="note">The <code>Refused</code> variants are <code>Truncated</code>, <code>CompressionLoop</code>, <code>ForwardPointer</code>, <code>LabelTooLong</code>, <code>NameTooLong</code>, <code>InvalidDomain</code>, <code>InvalidRData</code>, <code>TrailingBytes</code> and <code>Exceeded</code>.</div>
+      </section>
+
+      <section class="chapter" id="ch06">
+        <header class="chapter-head"><span class="chapter-no">06</span><h2>Stream framing across arbitrary chunks</h2></header>
+        <p>Domain Name System over TCP or TLS frames each message with a two-byte big-endian length prefix. <code>TcpFrameDecoder</code> keeps the bytes it has seen across calls and returns every message completed by the new chunk.</p>
+        <div class="run">
+          <div class="code-label"><span>MoonBit</span><span>frames.mbt</span></div>
+          <pre class="code-block" data-lang="mbt"><code>let msg_a = @moondns.Message::query(id=1, @moondns.Name::parse("one.example"), @moondns.A)
+let msg_b = @moondns.Message::query(id=2, @moondns.Name::parse("two.example"), @moondns.AAAA)
+let frame_a = @moondns.encode_tcp_frame(msg_a)
+let frame_b = @moondns.encode_tcp_frame(msg_b)
+let stream = Buffer(capacity=frame_a.length() + frame_b.length())
+stream.write_bytesview(frame_a[:])
+stream.write_bytesview(frame_b[:])
+let stream_bytes = stream.to_bytes()
+let frame_decoder = @moondns.TcpFrameDecoder::new()
+let printed : Array[@moondns.Message] = []
+for i in 0..&lt;stream_bytes.length() {
+  for message in frame_decoder.push(stream_bytes[i:i + 1]) {
+    printed.push(message)
+  }
+}
+println(printed.length())
+println(printed[0].header.id + printed[1].header.id)
+println(frame_a[0].to_int() * 256 + frame_a[1].to_int() == msg_a.encode().length())</code></pre>
+        </div>
+        <div class="output">
+          <div class="code-label"><span>Output</span></div>
+          <pre class="code-block out" data-lang="text"><code>2
+3
+true</code></pre>
+        </div>
+        <p>A zero-length prefix is refused with <code>InvalidRData(rtype=0, ..)</code>, and a prefix larger than <code>Limits.max_frame_bytes</code> raises <code>Exceeded(kind="frame_bytes", ..)</code> before the body buffer is reserved.</p>
+      </section>
+
+      <section class="chapter" id="ch07">
+        <header class="chapter-head"><span class="chapter-no">07</span><h2>Wire reference at a glance</h2></header>
+        <p>The first twelve bytes are the header. Bit 15 of the flags word is QR, bits 14 to 11 are the opcode, bits 10 to 4 are AA, TC, RD, RA, Z, AD and CD, and the low nibble is the response code.</p>
+        <table class="limits-table">
+          <thead><tr><th>Record type</th><th>RData variant</th></tr></thead>
+          <tbody>
+            <tr><td>1 / 28</td><td>A(@moonip.Addr) / AAAA(@moonip.Addr)</td></tr>
+            <tr><td>2 / 5 / 12</td><td>NS / CNAME / PTR (Name)</td></tr>
+            <tr><td>6</td><td>SOA(mname, rname, timers)</td></tr>
+            <tr><td>15 / 33</td><td>MX(preference, exchange) / SRV(priority, weight, port, target)</td></tr>
+            <tr><td>16</td><td>TXT(Array[Bytes])</td></tr>
+            <tr><td>41</td><td>OPT(udp_payload_size, extended_rcode, version, dnssec_ok, options)</td></tr>
+            <tr><td>other</td><td>Unknown(rtype, data)</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Names are at most 255 wire octets, each label at most 63 octets, and a compression pointer occupies two bytes whose top two bits are <code>11</code>; the remaining fourteen bits hold the target offset.</p>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="colophon">
+  <div class="colophon-inner">
+    <div class="foot-brand">
+      <img src="assets/logo.svg" alt="" width="40" height="40">
+      <p><b>moondns</b>A Sans-IO DNS wire protocol codec for MoonBit. Bytes in, decoded messages out; no sockets attached.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="./index.html">Home</a>
+      <a href="./guide.html">Guide</a>
+      <a href="./demo.html">Workbench</a>
+      <a href="./api.html">API</a>
+      <a href="https://mooncakes.io/docs/moonbitstack/moondns">Mooncakes</a>
+      <a href="https://github.com/moonbitstack/moondns">GitHub</a>
+    </nav>
+    <p class="foot-fine">Licensed under Apache-2.0. Built with MoonBit.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-theme-choice="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbench — moondns</title>
+<meta name="description" content="A live DNS wire workbench built on the compiled moondns package: compose queries and responses, inspect header bits, trace compression pointer jumps and test broken packets.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M56 19C47 10 31 8 20 17C8 27 8 45 21 53C35 61 52 54 56 39C58 30 53 23 45 21C35 18 27 25 24 34' fill='none' stroke='%23d9502f' stroke-width='6' stroke-linecap='round'/><path d='M24 34L32.5 32M24 34L26.5 25.5' fill='none' stroke='%23c99a3d' stroke-width='5' stroke-linecap='round'/></svg>" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+<script type="module" src="assets/demo.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the workbench</a>
+
+<header class="masthead">
+  <div class="mast-top">
+    <a class="brand" href="./" aria-label="moondns home">
+      <img class="brand-mark" src="assets/logo.svg" alt="" width="42" height="42">
+      <span class="brand-word">moondns</span>
+      <span class="brand-sub">wire bureau</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="./index.html">Home</a>
+      <a href="./guide.html">Guide</a>
+      <a href="./demo.html" aria-current="page">Workbench</a>
+      <a href="./api.html">API</a>
+      <a class="nav-gh" href="https://github.com/moonbitstack/moondns" aria-label="Source on GitHub" title="GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      </a>
+    </nav>
+  </div>
+  <div class="utility">
+    <p class="ticker"><span class="ticker-stamp">Dispatch</span><span class="ticker-text">Wire workbench &middot; every value below is decoded by the compiled module</span></p>
+    <div class="lamp" data-lamp>
+      <span class="lamp-label">Lamp</span>
+      <div class="lamp-keys" role="group" aria-label="Theme">
+        <button type="button" class="key" data-theme-set="system" aria-pressed="true">Auto</button>
+        <button type="button" class="key" data-theme-set="light" aria-pressed="false">Day</button>
+        <button type="button" class="key" data-theme-set="dark" aria-pressed="false">Night</button>
+        <button type="button" class="key" data-theme-set="scheduled" aria-pressed="false">Clock</button>
+      </div>
+      <label class="tz-field"><span>Zone</span><input class="tz-input" data-tz list="tz-zones" spellcheck="false" autocomplete="off" aria-label="IANA time zone"></label>
+    </div>
+  </div>
+</header>
+<datalist id="tz-zones"></datalist>
+
+<main id="main" class="frame">
+  <section class="page-head">
+    <div>
+      <span class="eyebrow">Wire workbench</span>
+      <h1 class="display">Byte by byte,<br>on the tape.</h1>
+      <p class="lede">Compose a query or response with the compiled package. Hover a byte to read its field, trace compression pointer jumps across the tape, inspect header flag bits, or feed the decoder a broken packet and watch the refusal.</p>
+    </div>
+    <aside class="page-head-side">
+      <b>Reading the tape</b>
+      <ul>
+        <li>Colour marks each field: header, name, pointer, question and RDATA.</li>
+        <li>Pointer arcs jump from a two-byte pointer to its earlier target.</li>
+        <li>Flag bits show 1 as a punched hole; hover to light up bytes 2 and 3.</li>
+        <li>Refused packets highlight the bytes the decoder complained about.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <div class="workbench">
+    <aside class="console scroll" aria-label="Compose a message">
+      <div class="console-head"><span>Compose</span><span>Message::encode</span></div>
+      <div class="mode-tabs" role="tablist" aria-label="Workbench mode">
+        <button class="tab" type="button" role="tab" id="tab-query" aria-selected="true" aria-controls="panel-query" data-mode="query">Query</button>
+        <button class="tab" type="button" role="tab" id="tab-response" aria-selected="false" aria-controls="panel-response" data-mode="response">Response</button>
+        <button class="tab" type="button" role="tab" id="tab-attack" aria-selected="false" aria-controls="panel-attack" data-mode="attack">Broken wire</button>
+      </div>
+
+      <div class="panel" id="panel-query" role="tabpanel" aria-labelledby="tab-query">
+        <p class="panel-hint">Builds a standard query with Message::query and prints its wire bytes.</p>
+        <div class="field-pair">
+          <label class="field">
+            <span class="field-label">QNAME</span>
+            <input class="input-line" id="q-name" value="www.example.com" spellcheck="false" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field-label">TXID (HEX)</span>
+            <input class="input-line" id="q-id" value="1337" spellcheck="false" autocomplete="off" maxlength="4">
+          </label>
+        </div>
+        <div class="field">
+          <span class="field-label">QTYPE</span>
+          <div class="keys" id="q-type" role="group" aria-label="Query type">
+            <button type="button" class="type-key" data-key="A" aria-pressed="false">A</button>
+            <button type="button" class="type-key" data-key="AAAA" aria-pressed="true">AAAA</button>
+            <button type="button" class="type-key" data-key="SRV" aria-pressed="false">SRV</button>
+            <button type="button" class="type-key" data-key="HTTPS" aria-pressed="false">HTTPS</button>
+            <button type="button" class="type-key" data-key="MX" aria-pressed="false">MX</button>
+            <button type="button" class="type-key" data-key="TXT" aria-pressed="false">TXT</button>
+            <button type="button" class="type-key" data-key="CNAME" aria-pressed="false">CNAME</button>
+            <button type="button" class="type-key" data-key="PTR" aria-pressed="false">PTR</button>
+            <button type="button" class="type-key" data-key="SOA" aria-pressed="false">SOA</button>
+            <button type="button" class="type-key" data-key="ANY" aria-pressed="false">ANY</button>
+          </div>
+        </div>
+        <div class="switch-row">
+          <button class="switch" type="button" id="q-rd" role="switch" aria-checked="true">
+            <span class="switch-track"><span class="switch-knob"></span></span>RD
+          </button>
+          <button class="switch" type="button" id="q-edns" role="switch" aria-checked="true">
+            <span class="switch-track"><span class="switch-knob"></span></span>EDNS0
+          </button>
+          <button class="switch" type="button" id="q-compress" role="switch" aria-checked="true">
+            <span class="switch-track"><span class="switch-knob"></span></span>Compress
+          </button>
+        </div>
+        <label class="field">
+          <span class="field-label">UDP payload size</span>
+          <input class="input-line" id="q-udp" type="number" min="512" max="65535" value="1232" inputmode="numeric">
+        </label>
+        <button type="button" class="btn" id="q-run">Transmit query -&gt;</button>
+      </div>
+
+      <div class="panel" id="panel-response" role="tabpanel" aria-labelledby="tab-response" hidden>
+        <p class="panel-hint">Builds a compressed response with typed RDATA and prints its wire bytes.</p>
+        <div class="field">
+          <span class="field-label">SCENARIO</span>
+          <div class="keys" id="r-kind" role="group" aria-label="Response scenario">
+            <button type="button" class="type-key" data-key="A" aria-pressed="true">A chain</button>
+            <button type="button" class="type-key" data-key="AAAA" aria-pressed="false">AAAA</button>
+            <button type="button" class="type-key" data-key="SRV" aria-pressed="false">SRV</button>
+            <button type="button" class="type-key" data-key="HTTPS" aria-pressed="false">HTTPS</button>
+          </div>
+        </div>
+        <div class="field-pair">
+          <label class="field">
+            <span class="field-label">QNAME</span>
+            <input class="input-line" id="r-name" value="www.example.com" spellcheck="false" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field-label">TXID (HEX)</span>
+            <input class="input-line" id="r-id" value="abcd" spellcheck="false" autocomplete="off" maxlength="4">
+          </label>
+        </div>
+        <div class="switch-row">
+          <button class="switch" type="button" id="r-edns" role="switch" aria-checked="true">
+            <span class="switch-track"><span class="switch-knob"></span></span>EDNS0
+          </button>
+          <button class="switch" type="button" id="r-compress" role="switch" aria-checked="true">
+            <span class="switch-track"><span class="switch-knob"></span></span>Compress
+          </button>
+        </div>
+        <label class="field">
+          <span class="field-label">UDP payload size</span>
+          <input class="input-line" id="r-udp" type="number" min="512" max="65535" value="1232" inputmode="numeric">
+        </label>
+        <button type="button" class="btn" id="r-run">Print response -&gt;</button>
+      </div>
+
+      <div class="panel" id="panel-attack" role="tabpanel" aria-labelledby="tab-attack" hidden>
+        <p class="panel-hint">Feeds raw bytes straight to Message::decode to see its typed refusal.</p>
+        <div class="attack-grid" id="a-presets">
+          <button type="button" class="mini-key" data-attack="loop">Self-loop</button>
+          <button type="button" class="mini-key" data-attack="forward">Forward pointer</button>
+          <button type="button" class="mini-key" data-attack="cycle">Two-pointer cycle</button>
+          <button type="button" class="mini-key" data-attack="truncated">Truncated name</button>
+          <button type="button" class="mini-key" data-attack="badlabel">Reserved label</button>
+          <button type="button" class="mini-key" data-attack="trailing">Trailing byte</button>
+          <button type="button" class="mini-key" data-attack="badrdlength">Wrong A length</button>
+        </div>
+        <label class="field">
+          <span class="field-label">Raw wire hex</span>
+          <textarea class="raw-hex" id="a-hex" spellcheck="false" autocomplete="off" aria-label="Raw DNS wire hexadecimal"></textarea>
+        </label>
+        <button type="button" class="btn" id="a-run">Decode this wire</button>
+      </div>
+    </aside>
+
+    <section class="readout" aria-label="Decoded wire">
+      <div class="stamp-bar">
+        <span class="verdict is-idle" id="verdict">Loading</span>
+        <div class="meters" id="meters"></div>
+      </div>
+
+      <div class="refusal" id="refusal" hidden>
+        <div class="refusal-title">
+          <h2 id="refusal-kind">Refused</h2>
+          <span class="api-kind">typed error</span>
+        </div>
+        <p id="refusal-title"></p>
+        <div class="kv" id="refusal-fields"></div>
+        <p class="detail" id="refusal-detail"></p>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-card-head">
+          <span>Wire tape</span>
+          <span class="cursor-read" id="cursor-read">Hover a byte to read its field</span>
+        </div>
+        <div class="tape-wrap" id="tape-wrap">
+          <div class="hex-grid cols-16" id="hex-grid"></div>
+          <svg class="arcs" id="arcs" aria-hidden="true"></svg>
+        </div>
+        <div class="wire-line"><b>Hex</b><code id="wire-hex"></code></div>
+        <div class="wire-line"><b>TCP</b><code id="tcp-hex"></code></div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-card-head">
+          <span>Header flags</span>
+          <span class="cursor-read" id="flag-word">flags 0x0000</span>
+        </div>
+        <div class="flag-body">
+          <div class="flag-groups" id="flag-groups"></div>
+          <div class="flag-legend" id="flag-legend">
+            <span>0 = no hole</span>
+            <span class="on">1 = punched</span>
+            <span>byte 2 = bits 15..8</span>
+            <span>byte 3 = bits 7..0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-card-head">
+          <span>Pointer jumps</span>
+          <span class="cursor-read" id="pointer-count">0 pointers</span>
+        </div>
+        <div class="pointer-body">
+          <div class="pointer-list" id="pointer-list"></div>
+        </div>
+      </div>
+
+      <div class="panel-card ledger-panel">
+        <div class="panel-card-head">
+          <span>Decoded ledger</span>
+          <span class="cursor-read" id="ledger-summary">no records</span>
+        </div>
+        <div class="ledger-body" id="ledger-body"></div>
+      </div>
+
+    </section>
+  </div>
+</main>
+
+<footer class="colophon">
+  <div class="colophon-inner">
+    <div class="foot-brand">
+      <img src="assets/logo.svg" alt="" width="40" height="40">
+      <p><b>moondns</b>A Sans-IO DNS wire protocol codec for MoonBit. Bytes in, decoded messages out; no sockets attached.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="./index.html">Home</a>
+      <a href="./guide.html">Guide</a>
+      <a href="./demo.html">Workbench</a>
+      <a href="./api.html">API</a>
+      <a href="https://mooncakes.io/docs/moonbitstack/moondns">Mooncakes</a>
+      <a href="https://github.com/moonbitstack/moondns">GitHub</a>
+    </nav>
+    <p class="foot-fine">Licensed under Apache-2.0. Built with MoonBit.</p>
+  </div>
+</footer>
+
+</body>
+</html>

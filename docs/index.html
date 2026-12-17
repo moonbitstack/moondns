@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-theme-choice="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moondns — DNS wire protocol for MoonBit</title>
+<meta name="description" content="moondns is a Sans-IO DNS wire protocol codec for MoonBit: RFC 1035 name compression with backward-only pointers, EDNS0, mDNS flags, typed resource records, and DoT/TCP stream framing.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M56 19C47 10 31 8 20 17C8 27 8 45 21 53C35 61 52 54 56 39C58 30 53 23 45 21C35 18 27 25 24 34' fill='none' stroke='%23d9502f' stroke-width='6' stroke-linecap='round'/><path d='M24 34L32.5 32M24 34L26.5 25.5' fill='none' stroke='%23c99a3d' stroke-width='5' stroke-linecap='round'/></svg>" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+<script type="module" src="assets/home.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the desk</a>
+
+<header class="masthead">
+  <div class="mast-top">
+    <a class="brand" href="./" aria-label="moondns home">
+      <img class="brand-mark" src="assets/logo.svg" alt="" width="42" height="42">
+      <span class="brand-word">moondns</span>
+      <span class="brand-sub">wire bureau</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="./index.html" aria-current="page">Home</a>
+      <a href="./guide.html">Guide</a>
+      <a href="./demo.html">Workbench</a>
+      <a href="./api.html">API</a>
+      <a class="nav-gh" href="https://github.com/moonbitstack/moondns" aria-label="Source on GitHub" title="GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      </a>
+    </nav>
+  </div>
+  <div class="utility">
+    <p class="ticker"><span class="ticker-stamp">Dispatch</span><span class="ticker-text">Sans-IO DNS wire codec &middot; RFC 1035 &middot; EDNS0 &middot; mDNS &middot; DoT / DoH framing</span></p>
+    <div class="lamp" data-lamp>
+      <span class="lamp-label">Lamp</span>
+      <div class="lamp-keys" role="group" aria-label="Theme">
+        <button type="button" class="key" data-theme-set="system" aria-pressed="true">Auto</button>
+        <button type="button" class="key" data-theme-set="light" aria-pressed="false">Day</button>
+        <button type="button" class="key" data-theme-set="dark" aria-pressed="false">Night</button>
+        <button type="button" class="key" data-theme-set="scheduled" aria-pressed="false">Clock</button>
+      </div>
+      <label class="tz-field"><span>Zone</span><input class="tz-input" data-tz list="tz-zones" spellcheck="false" autocomplete="off" aria-label="IANA time zone"></label>
+    </div>
+  </div>
+</header>
+<datalist id="tz-zones"></datalist>
+
+<main id="main" class="frame">
+
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">Sans-IO DNS wire codec for MoonBit</span>
+      <h1 class="display">DNS, down to the <em>wire.</em></h1>
+      <p class="lede"><b>moondns</b> encodes and decodes DNS messages as raw bytes. It reads every header flag, question, resource record and compression pointer, refuses malformed input with a typed error before allocating, and keeps all network I/O outside the library. Every byte on this page comes from the compiled package running in your browser.</p>
+      <div class="hero-actions">
+        <a class="btn" href="./demo.html">Open the wire workbench <span class="arrow">-&gt;</span></a>
+        <a class="btn btn-ghost" href="./guide.html">Read the guide</a>
+      </div>
+      <div class="hero-note">
+        <span>RFC 1035</span>
+        <span>EDNS0</span>
+        <span>mDNS</span>
+        <span>DoT / DoH framing</span>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <div class="dispatch-card">
+        <div class="dispatch-head">
+          <span>Dispatch desk</span>
+          <span class="live">compiled engine live</span>
+        </div>
+        <div class="dispatch-body">
+          <div class="field-pair">
+            <label class="field">
+              <span class="field-label">QNAME</span>
+              <input class="input-line" id="home-name" value="www.example.com" spellcheck="false" autocomplete="off" aria-label="Query domain name">
+            </label>
+            <label class="field">
+              <span class="field-label">QTYPE</span>
+              <span class="select-wrap">
+                <select class="select-line" id="home-type" aria-label="Query type">
+                  <option value="A">A</option>
+                  <option value="AAAA" selected>AAAA</option>
+                  <option value="SRV">SRV</option>
+                  <option value="HTTPS">HTTPS</option>
+                  <option value="MX">MX</option>
+                  <option value="TXT">TXT</option>
+                </select>
+              </span>
+            </label>
+          </div>
+          <div class="switch-row">
+            <button class="switch" type="button" id="home-edns" role="switch" aria-checked="true">
+              <span class="switch-track"><span class="switch-knob"></span></span>
+              EDNS0 &middot; UDP 1232
+            </button>
+          </div>
+          <div class="dispatch-result">
+            <div class="dispatch-meta" id="home-meta">Loading the compiled engine...</div>
+            <div class="mini-tape" id="home-tape" aria-label="Encoded query bytes"></div>
+            <p class="more" id="home-more"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ledger" aria-label="Protocol constants">
+    <div class="stat"><b>12</b><span>header bytes</span></div>
+    <div class="stat"><b>63</b><span>octet label max</span></div>
+    <div class="stat"><b>255</b><span>octet name max</span></div>
+    <div class="stat"><b>16</b><span>pointer hop cap</span></div>
+    <div class="stat"><b>2</b><span>byte TCP prefix</span></div>
+  </section>
+
+  <header class="section-head">
+    <span class="section-no">01</span>
+    <h2>On the wire, by construction</h2>
+    <span class="section-rule"></span>
+  </header>
+
+  <section class="feature-grid">
+    <article class="feature-plate wide">
+      <span class="plate-tag">RFC 1035 &middot; compress pointers</span>
+      <h3>Pointers walk backward, or they do not walk at all</h3>
+      <p>When encoding, <code>NameCompressor</code> remembers earlier suffixes and writes a two-byte pointer to the first one. When decoding, every pointer must land strictly before the byte that carried it. A self-reference raises <code>CompressionLoop</code>, a forward jump raises <code>ForwardPointer</code>, and a chain longer than <code>Limits.max_pointer_hops</code> raises <code>Exceeded</code> before the name is built.</p>
+      <figure class="pointer-figure">
+        <svg viewBox="0 0 460 122" role="img" aria-label="A compression pointer at byte 0x2c jumps backward to the label www at byte 0x0c; a forward jump is refused">
+          <text class="lbl" x="4" y="14">wire offsets</text>
+          <rect class="cell" x="4" y="22" width="62" height="30"></rect>
+          <text class="lbl" x="12" y="41">0x00 hdr</text>
+          <rect class="cell cell-hot" x="72" y="22" width="68" height="30"></rect>
+          <text class="lbl" x="80" y="41">0x0c www</text>
+          <rect class="cell" x="146" y="22" width="94" height="30"></rect>
+          <text class="lbl" x="154" y="41">0x10 example</text>
+          <rect class="cell" x="246" y="22" width="82" height="30"></rect>
+          <text class="lbl" x="254" y="41">0x18 com 00</text>
+          <rect class="cell cell-hot" x="358" y="22" width="94" height="30"></rect>
+          <text class="lbl" x="366" y="41">0x2c c0 0c</text>
+          <path class="arc" d="M405 22 C405 2 100 2 104 20"></path>
+          <polygon points="104,20 99,11 109,12" fill="#c23a20"></polygon>
+          <path class="bar" d="M190 81 L210 81 M194 70 L206 92 M206 70 L194 92"></path>
+          <text class="lbl" x="218" y="74">0x2c -> 0x0c: accepted, strictly backward</text>
+          <text class="lbl" x="218" y="90">0x0c -> 0x2c: refused as ForwardPointer</text>
+        </svg>
+      </figure>
+    </article>
+
+    <article class="feature-plate">
+      <span class="plate-tag">Typed sections</span>
+      <h3>Every section, every record</h3>
+      <p>Questions, answers, authorities and additionals decode into typed values. Known record payloads become named variants; anything else is kept byte-for-byte in <code>Unknown</code>, so newer record types like HTTPS survive a round trip untouched.</p>
+      <div class="chip-row">
+        <span class="chip">A</span>
+        <span class="chip">AAAA</span>
+        <span class="chip">CNAME</span>
+        <span class="chip">NS</span>
+        <span class="chip">PTR</span>
+        <span class="chip">MX</span>
+        <span class="chip">TXT</span>
+        <span class="chip">SRV</span>
+        <span class="chip">SOA</span>
+        <span class="chip red">OPT</span>
+        <span class="chip blue">HTTPS</span>
+        <span class="chip olive">Unknown</span>
+      </div>
+    </article>
+
+    <article class="feature-plate">
+      <span class="plate-tag">Real-time bounds</span>
+      <h3>Limits before allocation</h3>
+      <p>Header counts, name lengths and stream prefixes are checked as they are read. <code>Limits</code> is a plain record you can narrow per call.</p>
+      <table class="limits-table">
+        <thead><tr><th>Field</th><th>Default</th></tr></thead>
+        <tbody>
+          <tr><td>max_questions</td><td>128</td></tr>
+          <tr><td>max_records</td><td>1024</td></tr>
+          <tr><td>max_name_wire_bytes</td><td>255</td></tr>
+          <tr><td>max_pointer_hops</td><td>16</td></tr>
+          <tr><td>max_frame_bytes</td><td>65535</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="feature-plate">
+      <span class="plate-tag">Streams</span>
+      <h3>Frames that split anywhere</h3>
+      <p>DNS over TCP and TLS puts a two-byte big-endian length before each message. <code>encode_tcp_frame</code> writes it; <code>TcpFrameDecoder</code> accepts one byte at a time and returns each complete message as soon as its last byte arrives.</p>
+      <div class="frame-strip" aria-hidden="true">
+        <span class="frame-cell prefix">00 2c</span>
+        <span class="frame-cell body">length-prefixed DNS message</span>
+      </div>
+      <p class="frame-caption">An oversized or zero-length prefix is refused before the body buffer is allocated.</p>
+    </article>
+
+    <article class="feature-plate">
+      <span class="plate-tag">EDNS0 &amp; mDNS</span>
+      <h3>Modern bits without collisions</h3>
+      <p>The OPT pseudo-record carries UDP payload size in CLASS and extended flags in TTL, including a full 16-bit payload size and TLV options. The RFC 6762 QU and cache-flush bits reuse the top class bit on ordinary questions and records; the codec keeps them separate from the class number.</p>
+      <div class="chip-row">
+        <span class="chip red">OPT 41</span>
+        <span class="chip blue">UDP 65535</span>
+        <span class="chip">DO</span>
+        <span class="chip">TLV options</span>
+        <span class="chip olive">QU</span>
+        <span class="chip olive">cache-flush</span>
+      </div>
+    </article>
+  </section>
+
+  <header class="section-head">
+    <span class="section-no">02</span>
+    <h2>From install to bytes</h2>
+    <span class="section-rule"></span>
+  </header>
+
+  <section class="install-grid">
+    <div class="install-copy">
+      <p>One package, no sockets and no runtime. Import it into any MoonBit target: <code>wasm</code>, <code>wasm-gc</code>, <code>js</code> and <code>native</code> all build from the same source.</p>
+      <div class="cmd">moon add moonbitstack/moondns</div>
+      <p>The guide walks from a first query to stream framing and bounded refusals. The API reference lists every type and method with its signature.</p>
+      <div class="hero-actions">
+        <a class="btn btn-ghost" href="./guide.html">Open the guide</a>
+        <a class="btn btn-ghost" href="./api.html">API reference</a>
+      </div>
+    </div>
+    <div class="tape-slip">
+      <div class="code-label"><span>main.mbt</span><span>every line compiles against this repository</span></div>
+      <pre class="code-block" data-lang="mbt"><code>let name = @moondns.Name::parse("example.com")
+let query = @moondns.Message::query(id=0x1337, name, @moondns.A, edns_udp_size=1232)
+let wire = query.encode()
+let back = @moondns.Message::decode(wire[:])
+assert_eq(back.header.id, 0x1337)
+assert_eq(back.questions[0].qtype, @moondns.A)
+assert_eq(back.additionals[0].rtype, @moondns.OPT)</code></pre>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div>
+      <h2>Feed it a packet. Watch it give the bytes back.</h2>
+      <p>The workbench builds queries, builds responses, and lets you inject broken pointers to see the refusal.</p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn" href="./demo.html">Open the workbench <span class="arrow">-&gt;</span></a>
+      <a class="btn btn-ghost" href="https://github.com/moonbitstack/moondns">Source on GitHub</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="colophon">
+  <div class="colophon-inner">
+    <div class="foot-brand">
+      <img src="assets/logo.svg" alt="" width="40" height="40">
+      <p><b>moondns</b>A Sans-IO DNS wire protocol codec for MoonBit. Bytes in, decoded messages out; no sockets attached.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="./index.html">Home</a>
+      <a href="./guide.html">Guide</a>
+      <a href="./demo.html">Workbench</a>
+      <a href="./api.html">API</a>
+      <a href="https://mooncakes.io/docs/moonbitstack/moondns">Mooncakes</a>
+      <a href="https://github.com/moonbitstack/moondns">GitHub</a>
+    </nav>
+    <p class="foot-fine">Licensed under Apache-2.0. Built with MoonBit.</p>
+  </div>
+</footer>
+
+</body>
+</html>

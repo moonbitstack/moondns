@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-theme-choice="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API reference — moondns</title>
+<meta name="description" content="Complete API reference for moonbitstack/moondns, generated from the public interface and doc comments.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M56 19C47 10 31 8 20 17C8 27 8 45 21 53C35 61 52 54 56 39C58 30 53 23 45 21C35 18 27 25 24 34' fill='none' stroke='%23d9502f' stroke-width='6' stroke-linecap='round'/><path d='M24 34L32.5 32M24 34L26.5 25.5' fill='none' stroke='%23c99a3d' stroke-width='5' stroke-linecap='round'/></svg>" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+<script type="module" src="assets/api.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the reference</a>
+
+<header class="masthead">
+  <div class="mast-top">
+    <a class="brand" href="./" aria-label="moondns home">
+      <img class="brand-mark" src="assets/logo.svg" alt="" width="42" height="42">
+      <span class="brand-word">moondns</span>
+      <span class="brand-sub">wire bureau</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="./index.html">Home</a>
+      <a href="./guide.html">Guide</a>
+      <a href="./demo.html">Workbench</a>
+      <a href="./api.html" aria-current="page">API</a>
+      <a class="nav-gh" href="https://github.com/moonbitstack/moondns" aria-label="Source on GitHub" title="GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      </a>
+    </nav>
+  </div>
+  <div class="utility">
+    <p class="ticker"><span class="ticker-stamp">Dispatch</span><span class="ticker-text">API reference &middot; generated from pkg.generated.mbti and the doc comments</span></p>
+    <div class="lamp" data-lamp>
+      <span class="lamp-label">Lamp</span>
+      <div class="lamp-keys" role="group" aria-label="Theme">
+        <button type="button" class="key" data-theme-set="system" aria-pressed="true">Auto</button>
+        <button type="button" class="key" data-theme-set="light" aria-pressed="false">Day</button>
+        <button type="button" class="key" data-theme-set="dark" aria-pressed="false">Night</button>
+        <button type="button" class="key" data-theme-set="scheduled" aria-pressed="false">Clock</button>
+      </div>
+      <label class="tz-field"><span>Zone</span><input class="tz-input" data-tz list="tz-zones" spellcheck="false" autocomplete="off" aria-label="IANA time zone"></label>
+    </div>
+  </div>
+</header>
+<datalist id="tz-zones"></datalist>
+
+<main id="main" class="frame">
+  <section class="page-head">
+    <div>
+      <span class="eyebrow">API reference</span>
+      <h1 class="display">Every type,<br>signature, field.</h1>
+      <p class="lede">Generated from <code>pkg.generated.mbti</code> and the <code>///</code> doc comments in <code>src/</code>. There are <b>40</b> public entries across five bands; filter the index or jump straight to a name.</p>
+    </div>
+    <aside class="page-head-side">
+      <b>Generated page</b>
+      Rebuilt by <code>scripts/gen_api.py</code>; a stale page fails the docs workflow. The list of public items is read from the compiler interface file, not kept by hand.
+    </aside>
+  </section>
+
+  <div class="api-layout">
+    <aside class="api-rail scroll" aria-label="API index">
+      <label class="api-search">
+        <span>Filter</span>
+        <input id="api-filter" type="search" placeholder="type, method, field..." spellcheck="false" autocomplete="off" aria-label="Filter API entries">
+      </label>
+      <p class="api-count"><b id="api-shown">40</b> of 40 entries</p>
+      <div class="api-band-link"><a class="api-band-title" href="#band-message">Messages and header</a><ul>
+<li><a href="#Message" data-api-link>Message</a></li>
+<li><a href="#Message-query" data-api-link>Message::query</a></li>
+<li><a href="#Message-decode" data-api-link>Message::decode</a></li>
+<li><a href="#Message-encode" data-api-link>Message::encode</a></li>
+<li><a href="#Header" data-api-link>Header</a></li>
+<li><a href="#Header-query" data-api-link>Header::query</a></li>
+<li><a href="#Question" data-api-link>Question</a></li>
+<li><a href="#Question-new" data-api-link>Question::new</a></li>
+<li><a href="#Opcode" data-api-link>Opcode</a></li>
+<li><a href="#Opcode-to_int" data-api-link>Opcode::to_int</a></li>
+<li><a href="#Opcode-from_int" data-api-link>Opcode::from_int</a></li>
+<li><a href="#RCode" data-api-link>RCode</a></li>
+<li><a href="#RCode-to_int" data-api-link>RCode::to_int</a></li>
+<li><a href="#RCode-from_int" data-api-link>RCode::from_int</a></li>
+</ul></div>
+<div class="api-band-link"><a class="api-band-title" href="#band-names">Names and compression</a><ul>
+<li><a href="#Name" data-api-link>Name</a></li>
+<li><a href="#Name-root" data-api-link>Name::root</a></li>
+<li><a href="#Name-parse" data-api-link>Name::parse</a></li>
+<li><a href="#Name-labels" data-api-link>Name::labels</a></li>
+<li><a href="#Name-to_ascii" data-api-link>Name::to_ascii</a></li>
+<li><a href="#Name-wire_len" data-api-link>Name::wire_len</a></li>
+<li><a href="#Name-encode" data-api-link>Name::encode</a></li>
+<li><a href="#NameCompressor" data-api-link>NameCompressor</a></li>
+<li><a href="#NameCompressor-new" data-api-link>NameCompressor::new</a></li>
+<li><a href="#decode_name" data-api-link>decode_name</a></li>
+</ul></div>
+<div class="api-band-link"><a class="api-band-title" href="#band-records">Records and RDATA</a><ul>
+<li><a href="#ResourceRecord" data-api-link>ResourceRecord</a></li>
+<li><a href="#RData" data-api-link>RData</a></li>
+<li><a href="#RecordType" data-api-link>RecordType</a></li>
+<li><a href="#RecordType-to_u16" data-api-link>RecordType::to_u16</a></li>
+<li><a href="#RecordType-from_u16" data-api-link>RecordType::from_u16</a></li>
+<li><a href="#RecordClass" data-api-link>RecordClass</a></li>
+<li><a href="#RecordClass-to_u16" data-api-link>RecordClass::to_u16</a></li>
+<li><a href="#RecordClass-from_u16" data-api-link>RecordClass::from_u16</a></li>
+<li><a href="#EdnsOption" data-api-link>EdnsOption</a></li>
+</ul></div>
+<div class="api-band-link"><a class="api-band-title" href="#band-limits">Limits and refusals</a><ul>
+<li><a href="#Limits" data-api-link>Limits</a></li>
+<li><a href="#Limits-default" data-api-link>Limits::default</a></li>
+<li><a href="#Refused" data-api-link>Refused</a></li>
+</ul></div>
+<div class="api-band-link"><a class="api-band-title" href="#band-framing">Stream framing</a><ul>
+<li><a href="#encode_tcp_frame" data-api-link>encode_tcp_frame</a></li>
+<li><a href="#TcpFrameDecoder" data-api-link>TcpFrameDecoder</a></li>
+<li><a href="#TcpFrameDecoder-new" data-api-link>TcpFrameDecoder::new</a></li>
+<li><a href="#TcpFrameDecoder-push" data-api-link>TcpFrameDecoder::push</a></li>
+</ul></div>
+    </aside>
+    <div class="api-body" id="api-body">
+      <section class="api-band" id="band-message" data-band>
+<header class="api-band-head"><span class="api-band-rule"></span><h2>Messages and header</h2><p>A message is a header and four sections. These are the values and the methods that build, encode and decode one.</p></header>
+<article class="api-entry api-struct" id="Message">
+<header class="api-entry-head"><span class="api-kind">struct</span><h3 class="api-name">Message</h3></header>
+<pre class="api-sig"><code>pub(all) struct Message {</code></pre>
+<p>Full DNS wire message across Question, Answer, Authority, and Additional sections.</p>
+<ul class="api-members"><li><code class="api-member">header : Header</code><span class="api-note">Header fields and decoded counts.</span></li><li><code class="api-member">questions : Array[Question]</code><span class="api-note">Question section.</span></li><li><code class="api-member">answers : Array[ResourceRecord]</code><span class="api-note">Answer section.</span></li><li><code class="api-member">authorities : Array[ResourceRecord]</code><span class="api-note">Authority section.</span></li><li><code class="api-member">additionals : Array[ResourceRecord]</code><span class="api-note">Additional section, including EDNS0 OPT.</span></li></ul>
+</article>
+<article class="api-entry api-method api-method-entry" id="Message-query">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">Message::query</h3></header>
+<pre class="api-sig"><code>pub fn Message::query( id~ : Int32, name : Name, qtype : RecordType, rd~ : Bool = true, edns_udp_size? : Int32, ) -&gt; Message</code></pre>
+<p>Build a standard query message with optional EDNS0 OPT pseudo-record.</p>
+
+</article>
+<article class="api-entry api-method api-method-entry" id="Message-decode">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">Message::decode</h3></header>
+<pre class="api-sig"><code>pub fn Message::decode( data : BytesView, limits~ : Limits = Limits::default(), ) -&gt; Message raise Refused</code></pre>
+<p>Decode a complete DNS wire packet enforcing RFC 1035 bounds, backward-only name compression pointers, and real-time <code>Limits</code> caps before allocating section arrays.</p>
+
+</article>
+<article class="api-entry api-method api-method-entry" id="Message-encode">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">Message::encode</h3></header>
+<pre class="api-sig"><code>pub fn Message::encode( self : Message, compress~ : Bool = true, ) -&gt; Bytes raise Refused</code></pre>
+<p>Serialize a DNS <code>Message</code> into wire octets, optionally compressing domain suffixes.</p>
+
+</article>
+<article class="api-entry api-struct" id="Header">
+<header class="api-entry-head"><span class="api-kind">struct</span><h3 class="api-name">Header</h3></header>
+<pre class="api-sig"><code>pub(all) struct Header {</code></pre>
+<p>12-byte RFC 1035 DNS message header.</p>
+<ul class="api-members"><li><code class="api-member">id : Int32</code><span class="api-note">Transaction identifier.</span></li><li><code class="api-member">qr : Bool</code><span class="api-note">Query (<code>false</code>) or response (<code>true</code>).</span></li><li><code class="api-member">opcode : Opcode</code><span class="api-note">Four-bit operation code.</span></li><li><code class="api-member">aa : Bool</code><span class="api-note">Authoritative answer.</span></li><li><code class="api-member">tc : Bool</code><span class="api-note">Truncated message.</span></li><li><code class="api-member">rd : Bool</code><span class="api-note">Recursion desired.</span></li><li><code class="api-member">ra : Bool</code><span class="api-note">Recursion available.</span></li><li><code class="api-member">z : Bool</code><span class="api-note">Reserved Z bit.</span></li><li><code class="api-member">ad : Bool</code><span class="api-note">Authentic data.</span></li><li><code class="api-member">cd : Bool</code><span class="api-note">Checking disabled.</span></li><li><code class="api-member">rcode : RCode</code><span class="api-note">Four-bit response code.</span></li><li><code class="api-member">qdcount : Int32</code><span class="api-note">Question count.</span></li><li><code class="api-member">ancount : Int32</code><span class="api-note">Answer record count.</span></li><li><code class="api-member">nscount : Int32</code><span class="api-note">Authority record count.</span></li><li><code class="api-member">arcount : Int32</code><span class="api-note">Additional record count.</span></li></ul>
+</article>
+<article class="api-entry api-method api-method-entry" id="Header-query">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">Header::query</h3></header>
+<pre class="api-sig"><code>pub fn Header::query(id~ : Int32, rd~ : Bool = true) -&gt; Header</code></pre>
+<p>Default query header for transaction <code>id</code>.</p>
+
+</article>
+<article class="api-entry api-struct" id="Question">
+<header class="api-entry-head"><span class="api-kind">struct</span><h3 class="api-name">Question</h3></header>
+<pre class="api-sig"><code>pub(all) struct Question {</code></pre>
+<p>DNS question entry supporting RFC 6762 mDNS <code>QU</code> top-bit flag.</p>
+<ul class="api-members"><li><code class="api-member">name : Name</code><span class="api-note">Queried domain name.</span></li><li><code class="api-member">qtype : RecordType</code><span class="api-note">Queried record type.</span></li><li><code class="api-member">qclass : RecordClass</code><span class="api-note">Queried class.</span></li><li><code class="api-member">unicast_response : Bool</code><span class="api-note">RFC 6762 QU bit; reuse of the top class bit.</span></li></ul>
+</article>
+<article class="api-entry api-method api-method-entry" id="Question-new">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">Question::new</h3></header>
+<pre class="api-sig"><code>pub fn Question::new( name : Name, qtype : RecordType, qclass~ : RecordClass = IN, unicast_response~ : Bool = false, ) -&gt; Question</code></pre>
+<p>Construct a standard <code>IN</code> question with <code>unicast_response = false</code>.</p>
+
+</article>
+<article class="api-entry api-enum" id="Opcode">
+<header class="api-entry-head"><span class="api-kind">enum</span><h3 class="api-name">Opcode</h3></header>
+<pre class="api-sig"><code>pub(all) enum Opcode {</code></pre>
+<p>DNS header Opcode (RFC 6895 §2.2).</p>
+<ul class="api-members"><li><code class="api-member">Query</code></li><li><code class="api-member">IQuery</code></li><li><code class="api-member">Status</code></li><li><code class="api-member">Notify</code></li><li><code class="api-member">Update</code></li><li><code class="api-member">Other(Int32)</code></li></ul>
+</article>
+<article class="api-entry api-method api-method-entry" id="Opcode-to_int">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">Opcode::to_int</h3></header>
+<pre class="api-sig"><code>pub fn Opcode::to_int(self : Opcode) -&gt; Int32</code></pre>
+<p>Four-bit header opcode value.</p>
+
+</article>
+<article class="api-entry api-method api-method-entry" id="Opcode-from_int">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">Opcode::from_int</h3></header>
+<pre class="api-sig"><code>pub fn Opcode::from_int(n : Int32) -&gt; Opcode</code></pre>
+<p>Decode a four-bit header opcode value.</p>
+
+</article>
+<article class="api-entry api-enum" id="RCode">
+<header class="api-entry-head"><span class="api-kind">enum</span><h3 class="api-name">RCode</h3></header>
+<pre class="api-sig"><code>pub(all) enum RCode {</code></pre>
+<p>DNS response code (4-bit header + optional EDNS0 upper 8 bits).</p>
+<ul class="api-members"><li><code class="api-member">NoError</code></li><li><code class="api-member">FormErr</code></li><li><code class="api-member">ServFail</code></li><li><code class="api-member">NXDomain</code></li><li><code class="api-member">NotImpl</code></li><li><code class="api-member">RefusedCode</code></li><li><code class="api-member">YXDomain</code></li><li><code class="api-member">YXRRSet</code></li><li><code class="api-member">NXRRSet</code></li><li><code class="api-member">NotAuth</code></li><li><code class="api-member">NotZone</code></li><li><code class="api-member">BadVersOrSig</code></li><li><code class="api-member">Other(Int32)</code></li></ul>
+</article>
+<article class="api-entry api-method api-method-entry" id="RCode-to_int">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">RCode::to_int</h3></header>
+<pre class="api-sig"><code>pub fn RCode::to_int(self : RCode) -&gt; Int32</code></pre>
+<p>Wire response code value, including the EDNS0 extended range for known codes.</p>
+
+</article>
+<article class="api-entry api-method api-method-entry" id="RCode-from_int">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">RCode::from_int</h3></header>
+<pre class="api-sig"><code>pub fn RCode::from_int(n : Int32) -&gt; RCode</code></pre>
+<p>Decode a response code value into its named variant.</p>
+
+</article>
+</section>
+<section class="api-band" id="band-names" data-band>
+<header class="api-band-head"><span class="api-band-rule"></span><h2>Names and compression</h2><p>Domain names are stored as wire-safe labels. Encoding reuses earlier suffixes through backward pointers, and decoding refuses any pointer that moves forward or repeats a hop.</p></header>
+<article class="api-entry api-struct" id="Name">
+<header class="api-entry-head"><span class="api-kind">struct</span><h3 class="api-name">Name</h3></header>
+<pre class="api-sig"><code>pub struct Name {</code></pre>
+<p>Normalized DNS domain name stored as wire-safe labels (<code>&lt;= 63</code> bytes each, <code>&lt;= 255</code> total wire).</p>
+<p class="api-opaque">Opaque handle; construct it with the methods above.</p>
+</article>
+<article class="api-entry api-method api-method-entry" id="Name-root">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">Name::root</h3></header>
+<pre class="api-sig"><code>pub fn Name::root() -&gt; Name</code></pre>
+<p>Root DNS zone (<code>.</code>).</p>
+
+</article>
+<article class="api-entry api-method api-method-entry" id="Name-parse">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">Name::parse</h3></header>
+<pre class="api-sig"><code>pub fn Name::parse(raw : StringView, idna~ : Bool = true) -&gt; Name raise Refused</code></pre>
+<p>Parse a domain name, applying UTS #46 IDNA ASCII mapping via <code>@moonurl.domain</code> when <code>idna</code> is true, and verifying RFC 1035 label (<code>&lt;= 63</code>) and wire (<code>&lt;= 255</code>) bounds.</p>
+
+</article>
+<article class="api-entry api-method api-method-entry" id="Name-labels">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">Name::labels</h3></header>
+<pre class="api-sig"><code>pub fn Name::labels(self : Name) -&gt; ArrayView[String]</code></pre>
+<p>Normalized label strings without root empty label.</p>
+
+</article>
+<article class="api-entry api-method api-method-entry" id="Name-to_ascii">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">Name::to_ascii</h3></header>
+<pre class="api-sig"><code>pub fn Name::to_ascii(self : Name) -&gt; String</code></pre>
+<p>Dotted ASCII representation (<code>.</code> for root zone).</p>
+
+</article>
+<article class="api-entry api-method api-method-entry" id="Name-wire_len">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">Name::wire_len</h3></header>
+<pre class="api-sig"><code>pub fn Name::wire_len(self : Name) -&gt; Int32</code></pre>
+<p>Uncompressed DNS wire length in octets (sum of <code>1 + label_len</code> plus terminal <code>0</code> byte).</p>
+
+</article>
+<article class="api-entry api-method api-method-entry" id="Name-encode">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">Name::encode</h3></header>
+<pre class="api-sig"><code>pub fn Name::encode( self : Name, buf : Buffer, comp : NameCompressor?, base_offset~ : Int32 = 0, ) -&gt; Unit</code></pre>
+<p>Encode <code>name</code> into <code>buf</code>, optionally writing an RFC 1035 backward pointer into <code>comp</code>.</p>
+
+</article>
+<article class="api-entry api-struct" id="NameCompressor">
+<header class="api-entry-head"><span class="api-kind">struct</span><h3 class="api-name">NameCompressor</h3></header>
+<pre class="api-sig"><code>pub struct NameCompressor {</code></pre>
+<p>Compression pointer table mapping lowercase dotted suffixes to prior packet offsets.</p>
+<p class="api-opaque">Opaque handle; construct it with the methods above.</p>
+</article>
+<article class="api-entry api-method api-method-entry" id="NameCompressor-new">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">NameCompressor::new</h3></header>
+<pre class="api-sig"><code>pub fn NameCompressor::new() -&gt; NameCompressor</code></pre>
+<p>Create an empty message-level suffix compression table.</p>
+
+</article>
+<article class="api-entry api-fn" id="decode_name">
+<header class="api-entry-head"><span class="api-kind">fn</span><h3 class="api-name">decode_name</h3></header>
+<pre class="api-sig"><code>pub fn decode_name( data : BytesView, start : Int32, limits : Limits, ) -&gt; (Name, Int32) raise Refused</code></pre>
+<p>Decode an RFC 1035 domain name starting at <code>start</code>, enforcing strictly backward pointers (<code>target &lt; current_offset</code>) and bounded pointer jumps (<code>limits.max_pointer_hops</code>).</p>
+
+</article>
+</section>
+<section class="api-band" id="band-records" data-band>
+<header class="api-band-head"><span class="api-band-rule"></span><h2>Records and RDATA</h2><p>Resource records carry a typed payload for the record types the wire codec understands; unrecognised payloads stay intact as <code>Unknown</code>.</p></header>
+<article class="api-entry api-struct" id="ResourceRecord">
+<header class="api-entry-head"><span class="api-kind">struct</span><h3 class="api-name">ResourceRecord</h3></header>
+<pre class="api-sig"><code>pub(all) struct ResourceRecord {</code></pre>
+<p>DNS resource record with RFC 6762 mDNS <code>cache_flush</code> bit support.</p>
+<ul class="api-members"><li><code class="api-member">name : Name</code><span class="api-note">Owner name of the record.</span></li><li><code class="api-member">rtype : RecordType</code><span class="api-note">Record type decoded from TYPE.</span></li><li><code class="api-member">rclass : RecordClass</code><span class="api-note">Record class without the mDNS top bit.</span></li><li><code class="api-member">cache_flush : Bool</code><span class="api-note">RFC 6762 cache-flush bit; always false for OPT.</span></li><li><code class="api-member">ttl : UInt32</code><span class="api-note">Time to live in seconds; always zero for OPT.</span></li><li><code class="api-member">rdata : RData</code><span class="api-note">Typed payload decoded from RDATA.</span></li></ul>
+</article>
+<article class="api-entry api-enum" id="RData">
+<header class="api-entry-head"><span class="api-kind">enum</span><h3 class="api-name">RData</h3></header>
+<pre class="api-sig"><code>pub(all) enum RData {</code></pre>
+<p>Typed DNS resource record payload.</p>
+<ul class="api-members"><li><code class="api-member">A(@moonip.Addr)</code><span class="api-note">IPv4 address.</span></li><li><code class="api-member">AAAA(@moonip.Addr)</code><span class="api-note">IPv6 address.</span></li><li><code class="api-member">CNAME(Name)</code><span class="api-note">Canonical name target.</span></li><li><code class="api-member">NS(Name)</code><span class="api-note">Authoritative name server.</span></li><li><code class="api-member">PTR(Name)</code><span class="api-note">Pointer name for reverse lookup.</span></li><li><code class="api-member">MX(preference~ : Int32, exchange~ : Name)</code><span class="api-note">Mail exchange preference and host.</span></li><li><code class="api-member">TXT(Array[Bytes])</code><span class="api-note">One or more character-strings up to 255 bytes each.</span></li><li><code class="api-member">SRV(priority~ : Int32, weight~ : Int32, port~ : Int32, target~ : Name)</code><span class="api-note">Service location record.</span></li><li><code class="api-member">SOA(mname~ : Name, rname~ : Name, serial~ : UInt32, refresh~ : Int32, retry~ : Int32, expire~ : Int32, minimum~ : UInt32)</code><span class="api-note">Start of authority timers and names.</span></li><li><code class="api-member">OPT(udp_payload_size~ : Int32, extended_rcode~ : Int32, version~ : Int32, dnssec_ok~ : Bool, options~ : Array[EdnsOption])</code><span class="api-note">EDNS0 pseudo-record payload.</span></li><li><code class="api-member">Unknown(rtype~ : Int32, data~ : Bytes)</code><span class="api-note">Opaque payload for unsupported types.</span></li></ul>
+</article>
+<article class="api-entry api-enum" id="RecordType">
+<header class="api-entry-head"><span class="api-kind">enum</span><h3 class="api-name">RecordType</h3></header>
+<pre class="api-sig"><code>pub(all) enum RecordType {</code></pre>
+<p>DNS RR TYPE / QTYPE values.</p>
+<ul class="api-members"><li><code class="api-member">A</code></li><li><code class="api-member">NS</code></li><li><code class="api-member">CNAME</code></li><li><code class="api-member">SOA</code></li><li><code class="api-member">PTR</code></li><li><code class="api-member">MX</code></li><li><code class="api-member">TXT</code></li><li><code class="api-member">AAAA</code></li><li><code class="api-member">SRV</code></li><li><code class="api-member">OPT</code></li><li><code class="api-member">HTTPS</code></li><li><code class="api-member">ANY</code></li><li><code class="api-member">Unknown(Int32)</code></li></ul>
+</article>
+<article class="api-entry api-method api-method-entry" id="RecordType-to_u16">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">RecordType::to_u16</h3></header>
+<pre class="api-sig"><code>pub fn RecordType::to_u16(self : RecordType) -&gt; Int32</code></pre>
+<p>Sixteen-bit RR TYPE value.</p>
+
+</article>
+<article class="api-entry api-method api-method-entry" id="RecordType-from_u16">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">RecordType::from_u16</h3></header>
+<pre class="api-sig"><code>pub fn RecordType::from_u16(v : Int32) -&gt; RecordType</code></pre>
+<p>Decode a sixteen-bit RR TYPE value, keeping unrecognised values as <code>Unknown</code>.</p>
+
+</article>
+<article class="api-entry api-enum" id="RecordClass">
+<header class="api-entry-head"><span class="api-kind">enum</span><h3 class="api-name">RecordClass</h3></header>
+<pre class="api-sig"><code>pub(all) enum RecordClass {</code></pre>
+<p>DNS RR CLASS / QCLASS values (15-bit class ID beneath mDNS bit 15).</p>
+<ul class="api-members"><li><code class="api-member">IN</code></li><li><code class="api-member">CS</code></li><li><code class="api-member">CH</code></li><li><code class="api-member">HS</code></li><li><code class="api-member">ANY</code></li><li><code class="api-member">Unknown(Int32)</code></li></ul>
+</article>
+<article class="api-entry api-method api-method-entry" id="RecordClass-to_u16">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">RecordClass::to_u16</h3></header>
+<pre class="api-sig"><code>pub fn RecordClass::to_u16(self : RecordClass) -&gt; Int32</code></pre>
+<p>Fifteen-bit RR CLASS value without the mDNS flag bit.</p>
+
+</article>
+<article class="api-entry api-method api-method-entry" id="RecordClass-from_u16">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">RecordClass::from_u16</h3></header>
+<pre class="api-sig"><code>pub fn RecordClass::from_u16(v : Int32) -&gt; RecordClass</code></pre>
+<p>Decode a CLASS value after dropping the mDNS top bit.</p>
+
+</article>
+<article class="api-entry api-struct" id="EdnsOption">
+<header class="api-entry-head"><span class="api-kind">struct</span><h3 class="api-name">EdnsOption</h3></header>
+<pre class="api-sig"><code>pub(all) struct EdnsOption {</code></pre>
+<p>EDNS0 pseudo-RR option TLV pair (RFC 6891 §6.1.2).</p>
+<ul class="api-members"><li><code class="api-member">code : Int32</code><span class="api-note">Sixteen-bit option code.</span></li><li><code class="api-member">data : Bytes</code><span class="api-note">Option payload bytes.</span></li></ul>
+</article>
+</section>
+<section class="api-band" id="band-limits" data-band>
+<header class="api-band-head"><span class="api-band-rule"></span><h2>Limits and refusals</h2><p>Every decode checks its bounds before allocating section arrays, and reports what stopped it as a typed <code>Refused</code> value.</p></header>
+<article class="api-entry api-struct" id="Limits">
+<header class="api-entry-head"><span class="api-kind">struct</span><h3 class="api-name">Limits</h3></header>
+<pre class="api-sig"><code>pub(all) struct Limits {</code></pre>
+<p>Real-time safety bounds checked before packet/frame allocation.</p>
+<ul class="api-members"><li><code class="api-member">max_questions : Int32</code><span class="api-note">Largest accepted QDCOUNT.</span></li><li><code class="api-member">max_records : Int32</code><span class="api-note">Largest accepted answer, authority and additional total.</span></li><li><code class="api-member">max_name_wire_bytes : Int32</code><span class="api-note">Largest decoded name in wire octets.</span></li><li><code class="api-member">max_pointer_hops : Int32</code><span class="api-note">Largest chain of compression pointers per name.</span></li><li><code class="api-member">max_frame_bytes : Int32</code><span class="api-note">Largest accepted 2-byte length prefix in a stream.</span></li></ul>
+</article>
+<article class="api-entry api-method api-method-entry" id="Limits-default">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">Limits::default</h3></header>
+<pre class="api-sig"><code>pub fn Limits::default() -&gt; Limits</code></pre>
+<p>Conservative bounds matching RFC 1035 and bounded TCP framing defaults.</p>
+
+</article>
+<article class="api-entry api-suberror" id="Refused">
+<header class="api-entry-head"><span class="api-kind">suberror</span><h3 class="api-name">Refused</h3></header>
+<pre class="api-sig"><code>pub(all) suberror Refused {</code></pre>
+<p>Why a DNS wire packet, domain name, or framing operation was refused.</p>
+<ul class="api-members"><li><code class="api-member">Truncated(offset~ : Int32, need~ : Int32, avail~ : Int32)</code><span class="api-note">Wire input ended before expected field completed.</span></li><li><code class="api-member">CompressionLoop(offset~ : Int32, target~ : Int32)</code><span class="api-note">Name pointer targeted an equal or already-visited location.</span></li><li><code class="api-member">ForwardPointer(offset~ : Int32, target~ : Int32)</code><span class="api-note">Name pointer pointed forward rather than strictly backward.</span></li><li><code class="api-member">LabelTooLong(Int32)</code><span class="api-note">Single DNS label exceeded 63 wire octets.</span></li><li><code class="api-member">NameTooLong(Int32)</code><span class="api-note">Total encoded DNS name exceeded 255 wire octets.</span></li><li><code class="api-member">InvalidDomain(String)</code><span class="api-note">Domain syntax or reserved label tag bits were malformed.</span></li><li><code class="api-member">InvalidRData(rtype~ : Int32, reason~ : String)</code><span class="api-note">Record payload length or encoding did not match record type.</span></li><li><code class="api-member">TrailingBytes(Int32)</code><span class="api-note">Unexpected trailing bytes followed a decoded DNS message.</span></li><li><code class="api-member">Exceeded(kind~ : String, limit~ : Int32, got~ : Int32)</code><span class="api-note">Real-time question, record, pointer-hop, or frame limit exceeded.</span></li></ul>
+</article>
+</section>
+<section class="api-band" id="band-framing" data-band>
+<header class="api-band-head"><span class="api-band-rule"></span><h2>Stream framing</h2><p>DNS over TCP and TLS prefixes each message with a two-byte big-endian length. The frame decoder accepts arbitrary chunk boundaries.</p></header>
+<article class="api-entry api-fn" id="encode_tcp_frame">
+<header class="api-entry-head"><span class="api-kind">fn</span><h3 class="api-name">encode_tcp_frame</h3></header>
+<pre class="api-sig"><code>pub fn encode_tcp_frame( msg : Message, compress~ : Bool = true, ) -&gt; Bytes raise Refused</code></pre>
+<p>Encode <code>msg</code> with a 2-byte big-endian RFC 1035 §4.2.2 / DoT length prefix.</p>
+
+</article>
+<article class="api-entry api-struct" id="TcpFrameDecoder">
+<header class="api-entry-head"><span class="api-kind">struct</span><h3 class="api-name">TcpFrameDecoder</h3></header>
+<pre class="api-sig"><code>pub struct TcpFrameDecoder {</code></pre>
+<p>Incremental push decoder for 2-byte length-prefixed DNS-over-TCP / DoT streams.</p>
+<p class="api-opaque">Opaque handle; construct it with the methods above.</p>
+</article>
+<article class="api-entry api-method api-method-entry" id="TcpFrameDecoder-new">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">TcpFrameDecoder::new</h3></header>
+<pre class="api-sig"><code>pub fn TcpFrameDecoder::new( limits~ : Limits = Limits::default(), ) -&gt; TcpFrameDecoder</code></pre>
+<p>Construct a streaming TCP/DoT frame decoder constrained by <code>limits</code>.</p>
+
+</article>
+<article class="api-entry api-method api-method-entry" id="TcpFrameDecoder-push">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">TcpFrameDecoder::push</h3></header>
+<pre class="api-sig"><code>pub fn TcpFrameDecoder::push( self : TcpFrameDecoder, chunk : BytesView, ) -&gt; Array[Message] raise Refused</code></pre>
+<p>Feed arbitrary bytes and decode every complete DNS message frame in real time, rejecting oversized 2-byte length prefixes before allocating body storage.</p>
+
+</article>
+</section>
+      <p class="api-empty" id="api-empty" hidden>No entry matches this filter.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="colophon">
+  <div class="colophon-inner">
+    <div class="foot-brand">
+      <img src="assets/logo.svg" alt="" width="40" height="40">
+      <p><b>moondns</b>A Sans-IO DNS wire protocol codec for MoonBit. Bytes in, decoded messages out; no sockets attached.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="./index.html">Home</a>
+      <a href="./guide.html">Guide</a>
+      <a href="./demo.html">Workbench</a>
+      <a href="./api.html">API</a>
+      <a href="https://mooncakes.io/docs/moonbitstack/moondns">Mooncakes</a>
+      <a href="https://github.com/moonbitstack/moondns">GitHub</a>
+    </nav>
+    <p class="foot-fine">Licensed under Apache-2.0. Built with MoonBit.</p>
+  </div>
+</footer>
+
+</body>
+</html>
