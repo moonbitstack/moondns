@@ -1,0 +1,16 @@
+// Glue for the documentation site: builds and inspects DNS wire messages with
+// the library compiled to JavaScript. Not part of the published surface and
+// not in the API reference.
+
+import {
+  "moonbitstack/moondns",
+  "moonbitstack/moonip",
+  "moonbitlang/core/json",
+  "moonbitlang/core/encoding/utf8",
+}
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+
+pkgtype(kind: "foreign_library")
