@@ -55,6 +55,48 @@
     }
   });
 
+  // Copy buttons on code tapes keep the label change local to the button.
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-copy]");
+    if (!button) return;
+    var target = document.getElementById(button.getAttribute("data-copy"));
+    if (!target) return;
+    var text = target.innerText.replace(/\r\n?/g, "\n");
+    var original = button.textContent;
+    var finish = function (ok) {
+      button.textContent = ok ? "Copied" : "Select";
+      button.classList.toggle("is-done", ok);
+      window.setTimeout(function () {
+        button.textContent = original;
+        button.classList.remove("is-done");
+      }, 1500);
+    };
+    var fallback = function () {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("aria-hidden", "true");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (err) {
+        ok = false;
+      }
+      area.remove();
+      finish(ok);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        finish(true);
+      }, fallback);
+    } else {
+      fallback();
+    }
+  });
+
   // Guide itinerary: mark the chapter whose top has reached the reading line.
   var links = Array.prototype.slice.call(
     document.querySelectorAll(".itinerary a[href^='#']")

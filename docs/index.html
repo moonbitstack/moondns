@@ -105,7 +105,16 @@
           <div class="dispatch-result">
             <div class="dispatch-meta" id="home-meta">Loading the compiled engine...</div>
             <div class="mini-tape" id="home-tape" aria-label="Encoded query bytes"></div>
+            <div class="dispatch-cursor" id="home-cursor">Hover a byte to read its field</div>
             <p class="more" id="home-more"></p>
+          </div>
+          <div class="dispatch-register" id="home-register" aria-label="Decoded header register">
+            <div class="reg-cell"><span>ID</span><b id="reg-id">-</b></div>
+            <div class="reg-cell is-flag"><span>Flags</span><b id="reg-flags">-</b></div>
+            <div class="reg-cell"><span>QD</span><b id="reg-qd">-</b></div>
+            <div class="reg-cell"><span>AN</span><b id="reg-an">-</b></div>
+            <div class="reg-cell"><span>NS</span><b id="reg-ns">-</b></div>
+            <div class="reg-cell"><span>AR</span><b id="reg-ar">-</b></div>
           </div>
         </div>
       </div>
@@ -132,23 +141,28 @@
       <h3>Pointers walk backward, or they do not walk at all</h3>
       <p>When encoding, <code>NameCompressor</code> remembers earlier suffixes and writes a two-byte pointer to the first one. When decoding, every pointer must land strictly before the byte that carried it. A self-reference raises <code>CompressionLoop</code>, a forward jump raises <code>ForwardPointer</code>, and a chain longer than <code>Limits.max_pointer_hops</code> raises <code>Exceeded</code> before the name is built.</p>
       <figure class="pointer-figure">
-        <svg viewBox="0 0 460 122" role="img" aria-label="A compression pointer at byte 0x2c jumps backward to the label www at byte 0x0c; a forward jump is refused">
+        <svg viewBox="0 0 460 146" role="img" aria-label="A compression pointer at byte 0x2c jumps backward to the label www at byte 0x0c; a forward jump is refused">
           <text class="lbl" x="4" y="14">wire offsets</text>
-          <rect class="cell" x="4" y="22" width="62" height="30"></rect>
-          <text class="lbl" x="12" y="41">0x00 hdr</text>
-          <rect class="cell cell-hot" x="72" y="22" width="68" height="30"></rect>
-          <text class="lbl" x="80" y="41">0x0c www</text>
-          <rect class="cell" x="146" y="22" width="94" height="30"></rect>
-          <text class="lbl" x="154" y="41">0x10 example</text>
-          <rect class="cell" x="246" y="22" width="82" height="30"></rect>
-          <text class="lbl" x="254" y="41">0x18 com 00</text>
-          <rect class="cell cell-hot" x="358" y="22" width="94" height="30"></rect>
-          <text class="lbl" x="366" y="41">0x2c c0 0c</text>
-          <path class="arc" d="M405 22 C405 2 100 2 104 20"></path>
-          <polygon points="104,20 99,11 109,12" fill="#c23a20"></polygon>
-          <path class="bar" d="M190 81 L210 81 M194 70 L206 92 M206 70 L194 92"></path>
-          <text class="lbl" x="218" y="74">0x2c -> 0x0c: accepted, strictly backward</text>
-          <text class="lbl" x="218" y="90">0x0c -> 0x2c: refused as ForwardPointer</text>
+          <rect class="cell" x="4" y="24" width="62" height="32"></rect>
+          <text class="lbl" x="12" y="44">0x00 hdr</text>
+          <rect class="cell cell-hot" x="72" y="24" width="68" height="32"></rect>
+          <text class="lbl" x="80" y="44">0x0c www</text>
+          <rect class="cell" x="146" y="24" width="94" height="32"></rect>
+          <text class="lbl" x="154" y="44">0x10 example</text>
+          <rect class="cell" x="246" y="24" width="82" height="32"></rect>
+          <text class="lbl" x="254" y="44">0x18 com 00</text>
+          <rect class="cell cell-hot" x="358" y="24" width="94" height="32"></rect>
+          <text class="lbl" x="366" y="44">0x2c c0 0c</text>
+          <path class="arc" d="M405 24 C405 4 100 4 104 22"></path>
+          <polygon class="arrowhead" points="104,22 99,13 109,14"></polygon>
+          <path class="fwd" d="M106 80 L402 80"></path>
+          <polygon class="arrowhead ink" points="402,80 393,75 393,85"></polygon>
+          <path class="strike" d="M246 70 L264 90 M264 70 L246 90"></path>
+          <path class="swatch accepted" d="M106 110 L132 110"></path>
+          <text class="lbl" x="142" y="113">0x2c -&gt; 0x0c: accepted, strictly backward</text>
+          <path class="swatch refused" d="M106 130 L132 130"></path>
+          <path class="strike small" d="M115 124 L124 136 M124 124 L115 136"></path>
+          <text class="lbl" x="142" y="133">0x0c -&gt; 0x2c: refused as ForwardPointer</text>
         </svg>
       </figure>
     </article>
@@ -232,9 +246,17 @@
       </div>
     </div>
     <div class="tape-slip">
-      <div class="code-label"><span>main.mbt</span><span>every line compiles against this repository</span></div>
-      <pre class="code-block" data-lang="mbt"><code>let name = @moondns.Name::parse("example.com")
-let query = @moondns.Message::query(id=0x1337, name, @moondns.A, edns_udp_size=1232)
+      <div class="code-label">
+        <span>main.mbt</span>
+        <span class="code-tools"><span>compiles as written</span><button class="copy-key" type="button" data-copy="home-code" aria-label="Copy the code example">Copy</button></span>
+      </div>
+      <pre class="code-block" id="home-code" data-lang="mbt"><code>let name = @moondns.Name::parse("example.com")
+let query = @moondns.Message::query(
+  id=0x1337,
+  name,
+  @moondns.A,
+  edns_udp_size=1232,
+)
 let wire = query.encode()
 let back = @moondns.Message::decode(wire[:])
 assert_eq(back.header.id, 0x1337)
@@ -244,7 +266,8 @@ assert_eq(back.additionals[0].rtype, @moondns.OPT)</code></pre>
   </section>
 
   <section class="closing">
-    <div>
+    <div class="closing-copy">
+      <span class="closing-kicker">Next dispatch</span>
       <h2>Feed it a packet. Watch it give the bytes back.</h2>
       <p>The workbench builds queries, builds responses, and lets you inject broken pointers to see the refusal.</p>
     </div>

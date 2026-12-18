@@ -147,10 +147,14 @@ def check_assets() -> None:
     for token in ("../engine/moondns.js", "query", "response", "attack", "analyze"):
         require(token in demo, f"demo.js: missing {token}")
     require("Message::decode" not in demo, "demo.js: protocol logic must come from the compiled module")
+    require("[data-copy]" in site, "site.js: missing code copy handler")
+    require("clipboard" in site, "site.js: missing clipboard wiring")
 
     home = read(ASSETS / "home.js")
     require("../engine/moondns.js" in home, "home.js: must import the compiled engine")
     require("engine.query(" in home, "home.js: must call the compiled query export")
+    for token in ("mini-row", "home-cursor", "pointerover", "reg-id", "reg-flags"):
+        require(token in home, f"home.js: missing {token}")
 
     api_js = read(ASSETS / "api.js")
     require("api-filter" in api_js, "api.js: missing filter wiring")
@@ -228,6 +232,8 @@ def check_pages() -> None:
 
     index = read(DOCS / "index.html")
     require("home.js" in index and "dispatch-card" in index, "index.html: missing dispatch desk")
+    for token in ('id="home-cursor"', 'id="home-register"', 'data-copy="home-code"', 'class="closing-kicker"'):
+        require(token in index, f"index.html: missing refined element {token}")
     for token in ("backward", "CompressionLoop", "ForwardPointer", "Limits", "encode_tcp_frame"):
         require(token in index, f"index.html: missing feature copy for {token}")
     require(re.search(r"<pre[^>]*data-lang=\"mbt\"", index) is not None,
