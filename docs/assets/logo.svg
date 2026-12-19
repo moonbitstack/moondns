@@ -1,5 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="moondns">
   <title>moondns</title>
+  <style>
+    .dn-outer { stroke: #3b4da3; }
+    .dn-inner { stroke: #5468c2; }
+    .dn-text { fill: #2f3f8f; }
+    @media (prefers-color-scheme: dark) {
+      .dn-outer { stroke: #789eff; }
+      .dn-inner { stroke: #9ab8ff; }
+      .dn-text { fill: #9ab8ff; }
+    }
+  </style>
   <defs>
     <mask id="dc">
       <rect width="64" height="64" fill="#fff"/>
@@ -7,12 +17,12 @@
       <rect x="21" y="45" width="22" height="11" rx="5.5" fill="#000"/>
     </mask>
   </defs>
-  <g fill="none" stroke="#3b4da3" stroke-width="3.6" stroke-linecap="round" mask="url(#dc)">
+  <g class="dn-outer" fill="none" stroke="#3b4da3" stroke-width="3.6" stroke-linecap="round" mask="url(#dc)">
     <circle cx="32" cy="32" r="25"/>
-    <ellipse cx="32" cy="32" rx="10.5" ry="25" stroke="#5468c2"/>
+    <ellipse class="dn-inner" cx="32" cy="32" rx="10.5" ry="25" stroke="#5468c2"/>
     <path d="M32 7v50"/>
   </g>
-  <text x="32" y="36.6" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" letter-spacing="1.1" fill="#2f3f8f">DNS</text>
+  <text class="dn-text" x="32" y="36.6" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" letter-spacing="1.1" fill="#2f3f8f">DNS</text>
   <circle cx="25.8" cy="50.5" r="2.1" fill="#d49b28"/>
   <circle cx="32" cy="50.5" r="2.1" fill="#d49b28"/>
   <circle cx="38.2" cy="50.5" r="2.1" fill="#d49b28"/>

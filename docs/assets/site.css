@@ -356,11 +356,11 @@ figure {
   height: 46px;
   flex: none;
   display: block;
-  background: #f2e8d5;
-  border: 1.5px solid #1b1813;
+  background: var(--paper-2);
+  border: 1.5px solid var(--ink);
   border-radius: 50%;
   padding: 2px;
-  box-shadow: 2px 2px 0 color-mix(in srgb, #1b1813 55%, transparent);
+  box-shadow: 2px 2px 0 var(--shadow);
   transition: transform 0.18s ease;
 }
 .brand:hover .brand-mark {
@@ -2690,11 +2690,11 @@ pre.out,
   width: 42px;
   height: 42px;
   flex: none;
-  background: #f2e8d5;
-  border: 1.5px solid #1b1813;
+  background: var(--paper-2);
+  border: 1.5px solid var(--ink);
   border-radius: 50%;
   padding: 2px;
-  box-shadow: 2px 2px 0 color-mix(in srgb, #1b1813 55%, transparent);
+  box-shadow: 2px 2px 0 var(--shadow);
 }
 .foot-brand p {
   font-size: 0.76rem;
