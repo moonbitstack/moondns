@@ -1,6 +1,6 @@
 name = "moonbitstack/moondns"
 
-version = "0.1.3"
+version = "0.2.0"
 
 import {
   "moonbitstack/moonvar@0.3.5",
@@ -23,7 +23,9 @@ keywords = [
   "doh",
   "wire-protocol",
   "sans-io",
-  "moonbit",
+  "hickory-dns",
+  "trust-dns",
+  "dnspython",
 ]
 
 description = "Sans-IO DNS wire protocol codec (RFC 1035, EDNS0, mDNS, DoT/DoH framing) for MoonBit."

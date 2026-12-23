@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moondns/laws"
+
+// Values
+pub fn clamp_edns_payload(Int32) -> Int32
+
+pub fn remaining_dns_bytes(Int32, Int32) -> Int32
+
+pub fn valid_dns_label_len(Int32) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

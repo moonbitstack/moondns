@@ -1,0 +1,3 @@
+predicate valid_edns_payload(size : Int) {
+  size >= 512 && size <= 4096
+}
