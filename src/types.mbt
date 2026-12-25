@@ -186,8 +186,10 @@ pub(all) enum RecordType {
   AAAA
   SRV
   OPT
+  SVCB
   HTTPS
   ANY
+  CAA
   Unknown(Int32)
 }
 
@@ -205,8 +207,10 @@ pub fn RecordType::to_u16(self : RecordType) -> Int32 {
     AAAA => 28
     SRV => 33
     OPT => 41
+    SVCB => 64
     HTTPS => 65
     ANY => 255
+    CAA => 257
     Unknown(v) => v & 0xffff
   }
 }
@@ -225,8 +229,10 @@ pub fn RecordType::from_u16(v : Int32) -> RecordType {
     28 => AAAA
     33 => SRV
     41 => OPT
+    64 => SVCB
     65 => HTTPS
     255 => ANY
+    257 => CAA
     x => Unknown(x)
   }
 }
@@ -342,6 +348,14 @@ pub(all) struct EdnsOption {
 }
 
 ///|
+/// SVCB/HTTPS SvcParam key-value entry (RFC 9460 §2.2).
+#derive(Eq, Debug)
+pub(all) struct SvcParam {
+  key : Int32 // Sixteen-bit SvcParamKey (strictly increasing on wire).
+  value : Bytes // Raw SvcParamValue octets.
+}
+
+///|
 /// Typed DNS resource record payload.
 #derive(Eq, Debug)
 pub(all) enum RData {
@@ -369,6 +383,9 @@ pub(all) enum RData {
     dnssec_ok~ : Bool,
     options~ : Array[EdnsOption],
   ) // EDNS0 pseudo-record payload.
+  CAA(flags~ : Int32, tag~ : String, value~ : Bytes) // RFC 8659 Certification Authority Authorization.
+  SVCB(priority~ : Int32, target~ : Name, params~ : Array[SvcParam]) // RFC 9460 Service Binding.
+  HTTPS(priority~ : Int32, target~ : Name, params~ : Array[SvcParam]) // RFC 9460 HTTPS Service Binding.
   Unknown(rtype~ : Int32, data~ : Bytes) // Opaque payload for unsupported types.
 }
 

@@ -84,6 +84,7 @@ BANDS = [
             "RecordClass::to_u16",
             "RecordClass::from_u16",
             "EdnsOption",
+            "SvcParam",
         ],
     ),
     (
@@ -107,6 +108,8 @@ BANDS = [
             "TcpFrameDecoder",
             "TcpFrameDecoder::new",
             "TcpFrameDecoder::push",
+            "encode_doh_query",
+            "decode_doh_query",
         ],
     ),
 ]

@@ -129,6 +129,32 @@ fn rdata_json(rdata : @moondns.RData) -> Json {
       Json({ "kind": Json("NS"), "text": Json(name.to_ascii()) })
     @moondns.PTR(name) =>
       Json({ "kind": Json("PTR"), "text": Json(name.to_ascii()) })
+    @moondns.CAA(flags~, tag~, value~) =>
+      Json({
+        "kind": Json("CAA"),
+        "text": Json("\{flags} \{tag}"),
+        "flags": Json(flags),
+        "tag": Json(tag),
+        "hex": Json(to_hex(value[:])),
+      })
+    @moondns.SVCB(priority~, target~, params~) =>
+      Json({
+        "kind": Json("SVCB"),
+        "text": Json(
+          "\{priority} \{target.to_ascii()} (\{params.length()} params)",
+        ),
+        "priority": Json(priority),
+        "target": Json(target.to_ascii()),
+      })
+    @moondns.HTTPS(priority~, target~, params~) =>
+      Json({
+        "kind": Json("HTTPS"),
+        "text": Json(
+          "\{priority} \{target.to_ascii()} (\{params.length()} params)",
+        ),
+        "priority": Json(priority),
+        "target": Json(target.to_ascii()),
+      })
     @moondns.MX(preference~, exchange~) =>
       Json({
         "kind": Json("MX"),
@@ -365,8 +391,10 @@ fn rdata_caption(rtype : @moondns.RecordType) -> String {
     @moondns.SRV => "SRV priority, weight, port, target"
     @moondns.SOA => "SOA mname, rname, timers"
     @moondns.OPT => "EDNS0 OPT payload"
+    @moondns.SVCB => "SVCB service binding"
     @moondns.HTTPS => "HTTPS / SVCB payload"
     @moondns.ANY => "ANY payload"
+    @moondns.CAA => "CAA issuer policy"
     @moondns.Unknown(_) => "opaque RDATA"
   }
 }

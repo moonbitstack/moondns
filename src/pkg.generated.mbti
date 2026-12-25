@@ -8,7 +8,11 @@ import {
 }
 
 // Values
+pub fn decode_doh_query(StringView, limits? : Limits) -> Message raise Refused
+
 pub fn decode_name(BytesView, Int32, Limits) -> (Name, Int32) raise Refused
+
+pub fn encode_doh_query(Message, compress? : Bool) -> String raise Refused
 
 pub fn encode_tcp_frame(Message, compress? : Bool) -> Bytes raise Refused
 
@@ -141,6 +145,9 @@ pub(all) enum RData {
   SRV(priority~ : Int32, weight~ : Int32, port~ : Int32, target~ : Name)
   SOA(mname~ : Name, rname~ : Name, serial~ : UInt32, refresh~ : Int32, retry~ : Int32, expire~ : Int32, minimum~ : UInt32)
   OPT(udp_payload_size~ : Int32, extended_rcode~ : Int32, version~ : Int32, dnssec_ok~ : Bool, options~ : Array[EdnsOption])
+  CAA(flags~ : Int32, tag~ : String, value~ : Bytes)
+  SVCB(priority~ : Int32, target~ : Name, params~ : Array[SvcParam])
+  HTTPS(priority~ : Int32, target~ : Name, params~ : Array[SvcParam])
   Unknown(rtype~ : Int32, data~ : Bytes)
 }
 
@@ -168,8 +175,10 @@ pub(all) enum RecordType {
   AAAA
   SRV
   OPT
+  SVCB
   HTTPS
   ANY
+  CAA
   Unknown(Int32)
 }
 pub fn RecordType::from_u16(Int32) -> Self
@@ -183,6 +192,12 @@ pub(all) struct ResourceRecord {
   cache_flush : Bool
   ttl : UInt32
   rdata : RData
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SvcParam {
+  key : Int32
+  value : Bytes
 }
 
 type TcpFrameDecoder

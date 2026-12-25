@@ -173,8 +173,10 @@ fn type_name(rtype : @moondns.RecordType) -> String {
     @moondns.AAAA => "AAAA"
     @moondns.SRV => "SRV"
     @moondns.OPT => "OPT"
+    @moondns.SVCB => "SVCB"
     @moondns.HTTPS => "HTTPS"
     @moondns.ANY => "ANY"
+    @moondns.CAA => "CAA"
     @moondns.Unknown(n) => "TYPE" + n.to_string()
   }
 }

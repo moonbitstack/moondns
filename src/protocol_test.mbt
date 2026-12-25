@@ -29,7 +29,10 @@ test "HTTPS and unknown record types keep opaque RDATA across a roundtrip" {
         rclass: @moondns.IN,
         cache_flush: false,
         ttl: 300U,
-        rdata: @moondns.Unknown(rtype=65, data=svc_payload),
+        rdata: @moondns.HTTPS(priority=1, target=@moondns.Name::root(), params=[
+          { key: 1, value: b"\x02h3", },
+          { key: 4, value: b"\xc0\x00\x02\x01", },
+        ]),
       },
       {
         name: qname,
@@ -61,10 +64,22 @@ test "HTTPS and unknown record types keep opaque RDATA across a roundtrip" {
   let compact = response.encode(compress=true)
   let plain = response.encode(compress=false)
   assert_true(compact.length() < plain.length())
+  // Wire bytes of structured HTTPS RDATA match raw RFC 9460 vector byte-for-byte.
+  let raw_response : @moondns.Message = {
+    ..response,
+    answers: [
+      {
+        ..response.answers[0],
+        rdata: @moondns.Unknown(rtype=65, data=svc_payload),
+      },
+      response.answers[1],
+    ],
+  }
+  assert_eq(compact, raw_response.encode(compress=true))
   let parsed = @moondns.Message::decode(compact[:])
   assert_eq(parsed, response)
   match parsed.answers[0].rdata {
-    @moondns.Unknown(rtype=65, data~) => assert_eq(data, svc_payload)
+    @moondns.HTTPS(priority=1, params~, ..) => assert_eq(params.length(), 2)
     _ => fail("unexpected HTTPS rdata variant")
   }
   match parsed.answers[1].rdata {
@@ -488,4 +503,143 @@ test "mDNS QU and cache-flush flags survive alongside multi-chunk TXT records" {
   }
   let encoded = name_records.encode()
   assert_eq(@moondns.Message::decode(encoded[:]), name_records)
+}
+
+///|
+test "RFC 8659 CAA, RFC 9460 SVCB/HTTPS and RFC 8484 DoH roundtrip and validation" {
+  let target = @moondns.Name::parse("svc.example.com")
+  let root_target = @moondns.Name::root()
+  let msg : @moondns.Message = {
+    header: {
+      ..@moondns.Header::query(id=0x4242, rd=true),
+      qr: true,
+      qdcount: 1,
+      ancount: 4,
+    },
+    questions: [
+      @moondns.Question::new(
+        @moondns.Name::parse("example.com"),
+        @moondns.HTTPS,
+      ),
+    ],
+    answers: [
+      {
+        name: @moondns.Name::parse("example.com"),
+        rtype: @moondns.CAA,
+        rclass: @moondns.IN,
+        cache_flush: false,
+        ttl: 3600U,
+        rdata: @moondns.CAA(flags=128, tag="issue", value=b"letsencrypt.org"),
+      },
+      {
+        name: @moondns.Name::parse("_dns.example.com"),
+        rtype: @moondns.SVCB,
+        rclass: @moondns.IN,
+        cache_flush: false,
+        ttl: 300U,
+        rdata: @moondns.SVCB(priority=0, target~, params=[]),
+      },
+      {
+        name: @moondns.Name::parse("example.com"),
+        rtype: @moondns.HTTPS,
+        rclass: @moondns.IN,
+        cache_flush: false,
+        ttl: 300U,
+        rdata: @moondns.HTTPS(priority=1, target=root_target, params=[
+          { key: 1, value: b"\x02h3\x02h2", }, // alpn
+          { key: 3, value: b"\x01\xbb", }, // port 443
+          { key: 4, value: b"\xc0\x00\x02\x01", }, // ipv4hint 192.0.2.1
+        ]),
+      },
+      {
+        name: @moondns.Name::parse("example.com"),
+        rtype: @moondns.SVCB,
+        rclass: @moondns.IN,
+        cache_flush: false,
+        ttl: 300U,
+        rdata: @moondns.SVCB(priority=2, target~, params=[
+          { key: 3, value: b"\x20\xfb", },
+        ]),
+      },
+    ],
+    authorities: [],
+    additionals: [],
+  }
+  assert_eq(@moondns.RecordType::from_u16(64), @moondns.SVCB)
+  assert_eq(@moondns.RecordType::from_u16(257), @moondns.CAA)
+  let wire = msg.encode()
+  assert_eq(@moondns.Message::decode(wire[:]), msg)
+
+  // RFC 8484 DoH GET base64url roundtrip (unpadded)
+  let doh = @moondns.encode_doh_query(msg)
+  assert_true(!doh.contains("="))
+  assert_true(!doh.contains("+"))
+  assert_true(!doh.contains("/"))
+  assert_eq(@moondns.decode_doh_query(doh[:]), msg)
+
+  // Out-of-order SvcParamKey must be rejected on encode and decode (RFC 9460 §2.2)
+  let bad_order : @moondns.Message = {
+    header: { ..@moondns.Header::query(id=1, rd=true), qr: true, ancount: 1, },
+    questions: [],
+    answers: [
+      {
+        name: @moondns.Name::parse("example.com"),
+        rtype: @moondns.HTTPS,
+        rclass: @moondns.IN,
+        cache_flush: false,
+        ttl: 60U,
+        rdata: @moondns.HTTPS(priority=1, target=root_target, params=[
+          { key: 4, value: b"\xc0\x00\x02\x01", },
+          { key: 1, value: b"\x02h2", },
+        ]),
+      },
+    ],
+    authorities: [],
+    additionals: [],
+  }
+  let enc_rejected = try {
+    ignore(bad_order.encode())
+    false
+  } catch {
+    @moondns.InvalidRData(rtype=65, ..) => true
+    _ => false
+  }
+  assert_true(enc_rejected)
+
+  // Wire-level out-of-order SvcParamKey rejected on decode
+  let raw_bad_svcb = b"\x00\x01\x81\x80\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x41\x00\x01\x00\x00\x00\x3c\x00\x0d\x00\x01\x00\x00\x03\x00\x01\x00\x00\x01\x00\x01\x00"
+  let dec_rejected = try {
+    ignore(@moondns.Message::decode(raw_bad_svcb[:]))
+    false
+  } catch {
+    @moondns.InvalidRData(rtype=65, ..) => true
+    _ => false
+  }
+  assert_true(dec_rejected)
+
+  // Invalid CAA tag (non-alphanumeric) rejected
+  let bad_caa : @moondns.Message = {
+    header: { ..@moondns.Header::query(id=2, rd=true), qr: true, ancount: 1, },
+    questions: [],
+    answers: [
+      {
+        name: @moondns.Name::root(),
+        rtype: @moondns.CAA,
+        rclass: @moondns.IN,
+        cache_flush: false,
+        ttl: 60U,
+        rdata: @moondns.CAA(flags=0, tag="bad-tag", value=b"x"),
+      },
+    ],
+    authorities: [],
+    additionals: [],
+  }
+  let caa_rejected = try {
+    ignore(bad_caa.encode())
+    false
+  } catch {
+    @moondns.InvalidRData(rtype=257, ..) => true
+    _ => false
+  }
+  assert_true(caa_rejected)
 }
