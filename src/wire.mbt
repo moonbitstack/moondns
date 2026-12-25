@@ -518,11 +518,11 @@ pub fn encode_tcp_frame(
 
 ///|
 /// Incremental push decoder for 2-byte length-prefixed DNS-over-TCP / DoT streams.
-pub struct TcpFrameDecoder {
-  priv limits : Limits
-  priv mut pending_len : Int32?
-  priv mut len_hi : Int32?
-  priv mut body_buf : Buffer
+struct TcpFrameDecoder {
+  limits : Limits
+  mut pending_len : Int32?
+  mut len_hi : Int32?
+  mut body_buf : Buffer
 }
 
 ///|

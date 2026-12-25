@@ -270,6 +270,10 @@ def public_items() -> list[str]:
         if match:
             items.append(match.group(1))
             continue
+        match = re.match(r"^type (\w+)\s*$", line)
+        if match:
+            items.append(match.group(1))
+            continue
         match = re.match(r"pub fn (\w+)::(\w+)", line)
         if match:
             items.append(f"{match.group(1)}::{match.group(2)}")

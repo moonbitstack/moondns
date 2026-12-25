@@ -214,9 +214,9 @@
 <header class="api-band-head"><span class="api-band-rule"></span><h2>Names and compression</h2><p>Domain names are stored as wire-safe labels. Encoding reuses earlier suffixes through backward pointers, and decoding refuses any pointer that moves forward or repeats a hop.</p></header>
 <article class="api-entry api-struct" id="Name">
 <header class="api-entry-head"><span class="api-kind">struct</span><h3 class="api-name">Name</h3></header>
-<pre class="api-sig"><code>pub struct Name {</code></pre>
+<pre class="api-sig"><code>type Name</code></pre>
 <p>Normalized DNS domain name stored as wire-safe labels (<code>&lt;= 63</code> bytes each, <code>&lt;= 255</code> total wire).</p>
-<p class="api-opaque">Opaque handle; construct it with the methods above.</p>
+
 </article>
 <article class="api-entry api-method api-method-entry" id="Name-root">
 <header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">Name::root</h3></header>
@@ -256,9 +256,9 @@
 </article>
 <article class="api-entry api-struct" id="NameCompressor">
 <header class="api-entry-head"><span class="api-kind">struct</span><h3 class="api-name">NameCompressor</h3></header>
-<pre class="api-sig"><code>pub struct NameCompressor {</code></pre>
+<pre class="api-sig"><code>type NameCompressor</code></pre>
 <p>Compression pointer table mapping lowercase dotted suffixes to prior packet offsets.</p>
-<p class="api-opaque">Opaque handle; construct it with the methods above.</p>
+
 </article>
 <article class="api-entry api-method api-method-entry" id="NameCompressor-new">
 <header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">NameCompressor::new</h3></header>
@@ -361,9 +361,9 @@
 </article>
 <article class="api-entry api-struct" id="TcpFrameDecoder">
 <header class="api-entry-head"><span class="api-kind">struct</span><h3 class="api-name">TcpFrameDecoder</h3></header>
-<pre class="api-sig"><code>pub struct TcpFrameDecoder {</code></pre>
+<pre class="api-sig"><code>type TcpFrameDecoder</code></pre>
 <p>Incremental push decoder for 2-byte length-prefixed DNS-over-TCP / DoT streams.</p>
-<p class="api-opaque">Opaque handle; construct it with the methods above.</p>
+
 </article>
 <article class="api-entry api-method api-method-entry" id="TcpFrameDecoder-new">
 <header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">TcpFrameDecoder::new</h3></header>

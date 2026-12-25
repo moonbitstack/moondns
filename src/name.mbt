@@ -91,8 +91,8 @@ pub fn Name::parse(raw : StringView, idna~ : Bool = true) -> Name raise Refused 
 
 ///|
 /// Compression pointer table mapping lowercase dotted suffixes to prior packet offsets.
-pub struct NameCompressor {
-  priv offsets : Map[String, Int32]
+struct NameCompressor {
+  offsets : Map[String, Int32]
 }
 
 ///|

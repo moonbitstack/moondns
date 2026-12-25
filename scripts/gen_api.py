@@ -23,7 +23,7 @@ PAGE = ROOT / "docs" / "api.html"
 TEMPLATE = ROOT / "scripts" / "api.template.html"
 
 DECL = re.compile(
-    r"^pub(?:\((?:all|open)\))?\s+(fn|let|struct|enum|suberror)\s+"
+    r"^(?:pub(?:\((?:all|open)\))?\s+(fn|let|struct|enum|suberror)|(struct))\s+"
     r"([A-Za-z_]\w*(?:::[A-Za-z_]\w*)?)"
 )
 
@@ -223,7 +223,8 @@ def written() -> tuple[dict[str, str], dict[str, str]]:
 
             match = DECL.match(line)
             if match:
-                kind, name = match.group(1), match.group(2)
+                kind = match.group(1) or match.group(2)
+                name = match.group(3)
                 if pending:
                     docs[name] = "\n".join(pending).strip()
                     pending = []
@@ -280,6 +281,18 @@ def interface() -> list[dict]:
             if not line.rstrip().endswith("{"):
                 items.append(block)
                 block = None
+            continue
+
+        match = re.match(r"^type (\w+)\s*$", line)
+        if match:
+            items.append(
+                {
+                    "kind": "struct",
+                    "name": match.group(1),
+                    "sig": f"type {match.group(1)}",
+                    "members": [],
+                }
+            )
             continue
 
         match = re.match(r"pub fn (\w+)::(\w+)", line)

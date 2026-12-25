@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moondns"
 
 import {
@@ -77,9 +77,7 @@ pub fn Message::encode(Self, compress? : Bool) -> Bytes raise Refused
 pub fn Message::query(id~ : Int32, Name, RecordType, rd? : Bool, edns_udp_size? : Int32) -> Self
 
 #derive(Eq, @debug.Debug)
-pub struct Name {
-  // private fields
-}
+type Name
 pub fn Name::encode(Self, @buffer.Buffer, NameCompressor?, base_offset? : Int32) -> Unit
 pub fn Name::labels(Self) -> ArrayView[String]
 pub fn Name::parse(StringView, idna? : Bool) -> Self raise Refused
@@ -88,9 +86,7 @@ pub fn Name::to_ascii(Self) -> String
 pub fn Name::wire_len(Self) -> Int32
 pub impl Show for Name
 
-pub struct NameCompressor {
-  // private fields
-}
+type NameCompressor
 pub fn NameCompressor::new() -> Self
 
 #derive(Eq, @debug.Debug)
@@ -189,9 +185,7 @@ pub(all) struct ResourceRecord {
   rdata : RData
 }
 
-pub struct TcpFrameDecoder {
-  // private fields
-}
+type TcpFrameDecoder
 pub fn TcpFrameDecoder::new(limits? : Limits) -> Self
 pub fn TcpFrameDecoder::push(Self, BytesView) -> Array[Message] raise Refused
 

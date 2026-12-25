@@ -66,8 +66,8 @@ pub fn Limits::default() -> Limits {
 ///|
 /// Normalized DNS domain name stored as wire-safe labels (`<= 63` bytes each, `<= 255` total wire).
 #derive(Eq, Debug)
-pub struct Name {
-  priv segs : Array[String]
+struct Name {
+  segs : Array[String]
 }
 
 ///|
