@@ -1,3 +1,7 @@
 predicate valid_edns_payload(size : Int) {
   size >= 512 && size <= 4096
 }
+
+predicate valid_pointer_step(offset : Int, target : Int) {
+  target >= 0 && target < offset
+}

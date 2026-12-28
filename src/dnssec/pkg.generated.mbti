@@ -1,0 +1,105 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moondns/dnssec"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moondns",
+}
+
+// Values
+pub fn bitmap_contains_type(BytesView, Int32) -> Bool
+
+pub fn canonical_signed_data(Rrsig, ArrayView[@moondns.ResourceRecord]) -> Bytes
+
+pub fn nsec3_covers(Bytes, Bytes, Bytes) -> Bool
+
+pub fn nsec3_hash(@moondns.Name, Bytes, Int32) -> Bytes
+
+pub fn serial_lt(UInt32, UInt32) -> Bool
+
+pub fn verify_ds(@moondns.Name, Dnskey, Ds) -> Bool
+
+pub fn verify_rrset(ArrayView[@moondns.ResourceRecord], Rrsig, Dnskey, Int64) -> VerifyOutcome
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Dnskey {
+  flags : Int32
+  protocol : Int32
+  algorithm : Int32
+  public_key : Bytes
+}
+pub fn Dnskey::decode(BytesView) -> Self raise @moondns.Refused
+pub fn Dnskey::encode(Self) -> Bytes
+pub fn Dnskey::key_tag(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Ds {
+  key_tag : Int32
+  algorithm : Int32
+  digest_type : Int32
+  digest : Bytes
+}
+pub fn Ds::decode(BytesView) -> Self raise @moondns.Refused
+pub fn Ds::encode(Self) -> Bytes
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Nsec {
+  next_domain : @moondns.Name
+  type_bitmaps : Bytes
+}
+pub fn Nsec::decode(BytesView, limits? : @moondns.Limits) -> Self raise @moondns.Refused
+pub fn Nsec::encode(Self) -> Bytes
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Nsec3 {
+  hash_alg : Int32
+  flags : Int32
+  iterations : Int32
+  salt : Bytes
+  next_hashed_owner : Bytes
+  type_bitmaps : Bytes
+}
+pub fn Nsec3::decode(BytesView) -> Self raise @moondns.Refused
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Nsec3Param {
+  hash_alg : Int32
+  flags : Int32
+  iterations : Int32
+  salt : Bytes
+}
+pub fn Nsec3Param::decode(BytesView) -> Self raise @moondns.Refused
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Rrsig {
+  type_covered : Int32
+  algorithm : Int32
+  labels : Int32
+  original_ttl : UInt32
+  sig_expiration : UInt32
+  sig_inception : UInt32
+  key_tag : Int32
+  signer_name : @moondns.Name
+  signature : Bytes
+}
+pub fn Rrsig::decode(BytesView, limits? : @moondns.Limits) -> Self raise @moondns.Refused
+pub fn Rrsig::encode(Self) -> Bytes
+pub fn Rrsig::encode_prefix(Self) -> Bytes
+
+#derive(Eq, @debug.Debug)
+pub(all) enum VerifyOutcome {
+  Secure
+  Insecure
+  Bogus(String)
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait TrustAnchorStore {
+  fn lookup_ds(Self, @moondns.Name) -> Array[Ds]
+  fn lookup_dnskey(Self, @moondns.Name) -> Array[Dnskey]
+}

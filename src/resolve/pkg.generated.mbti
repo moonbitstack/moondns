@@ -1,0 +1,72 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moondns/resolve"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moondns",
+  "moonbitstack/moonip",
+}
+
+// Values
+pub fn filter_bailiwick_glue(ArrayView[@moondns.ResourceRecord], @moondns.Name) -> Array[@moondns.ResourceRecord]
+
+pub fn in_bailiwick(@moondns.Name, @moondns.Name) -> Bool
+
+pub fn negative_cache_ttl(ArrayView[@moondns.ResourceRecord]) -> UInt32
+
+pub fn rfc6724_precedence(@moonip.Addr) -> Int32
+
+pub fn sort_and_interleave(ArrayView[@moonip.Addr]) -> Array[@moonip.Addr]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum EyeballAction {
+  Attempt(@moonip.Addr)
+  Wait(Int64)
+  Connected(@moonip.Addr)
+  Failed
+}
+
+pub struct HappyEyeballs {
+  resolution_delay_ms : Int64
+  attempt_delay_ms : Int64
+  queue : Array[@moonip.Addr]
+  in_flight : Array[@moonip.Addr]
+  mut next_idx : Int32
+  mut next_attempt_at_ms : Int64
+  mut done : Bool
+  mut aaaa_ready : Bool
+  mut a_ready : Bool
+  mut first_a_at_ms : Int64?
+}
+pub fn HappyEyeballs::feed_addresses(Self, ArrayView[@moonip.Addr], Int64) -> Unit
+pub fn HappyEyeballs::new(resolution_delay_ms? : Int64, attempt_delay_ms? : Int64) -> Self
+pub fn HappyEyeballs::on_connected(Self, @moonip.Addr) -> EyeballAction
+pub fn HappyEyeballs::on_failed(Self, @moonip.Addr, Int64) -> Array[EyeballAction]
+pub fn HappyEyeballs::poll(Self, Int64) -> Array[EyeballAction]
+
+pub struct QueryMachine {
+  mut txid : Int32
+  mut current : @moondns.Name
+  qtype : @moondns.RecordType
+  zone : @moondns.Name
+  max_cnames : Int32
+  visited : Array[String]
+}
+pub fn QueryMachine::new(txid~ : Int32, @moondns.Name, @moondns.RecordType, zone? : @moondns.Name, max_cnames? : Int32) -> (Self, @moondns.Message)
+pub fn QueryMachine::on_response(Self, @moondns.Message, next_txid? : Int32) -> QueryStep
+
+#derive(Eq, @debug.Debug)
+pub(all) enum QueryStep {
+  RetryTcp(@moondns.Message)
+  FollowCname(next~ : @moondns.Name, query~ : @moondns.Message)
+  Answered(records~ : Array[@moondns.ResourceRecord], glue~ : Array[@moondns.ResourceRecord])
+  Negative(rcode~ : @moondns.RCode, ttl~ : UInt32)
+  Rejected(String)
+}
+
+// Type aliases
+
+// Traits

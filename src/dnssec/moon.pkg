@@ -1,0 +1,16 @@
+// Sans-IO DNSSEC (RFC 4033-4035, 5155, 6605, 8080) record codecs and trust-chain verifier.
+
+import {
+  "moonbitstack/moondns",
+  "moonbitstack/moonvar/fixed",
+  "moonbitstack/mooncrypt/hash/sha1",
+  "moonbitstack/mooncrypt/hash/sha2",
+  "moonbitstack/mooncrypt/sign/ecdsa",
+  "moonbitstack/mooncrypt/sign/ed25519",
+  "moonbitstack/mooncrypt/rsa",
+  "moonbitstack/mooncrypt/curve",
+}
+
+import {
+  "moonbitstack/moonip",
+} for "test"

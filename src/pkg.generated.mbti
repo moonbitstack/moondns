@@ -5,16 +5,42 @@ import {
   "moonbitlang/core/buffer",
   "moonbitlang/core/debug",
   "moonbitstack/moonip",
+  "moonbitstack/moonknob",
+  "moonbitstack/moonward",
 }
 
 // Values
 pub fn decode_doh_query(StringView, limits? : Limits) -> Message raise Refused
 
+pub fn decode_doq_frame(BytesView, limits? : Limits) -> Message raise Refused
+
 pub fn decode_name(BytesView, Int32, Limits) -> (Name, Int32) raise Refused
 
 pub fn encode_doh_query(Message, compress? : Bool) -> String raise Refused
 
+pub fn encode_doq_frame(Message, compress? : Bool) -> Bytes raise Refused
+
 pub fn encode_tcp_frame(Message, compress? : Bool) -> Bytes raise Refused
+
+pub fn extract_alpn(ArrayView[SvcParam]) -> Array[Bytes] raise Refused
+
+pub fn extract_ech(ArrayView[SvcParam]) -> Bytes?
+
+pub fn pad_length_to_block(Int32, Int32) -> Int32
+
+pub fn parse_zone(StringView, origin? : Name, default_ttl? : UInt32) -> Array[ResourceRecord] raise Refused
+
+pub fn sign_tsig(Message, Name, Bytes, TsigAlg, UInt64, fudge? : Int32) -> Message raise Refused
+
+pub fn update_add_rr(Message, ResourceRecord) -> Message
+
+pub fn update_delete_rrset(Message, Name, RecordType) -> Message
+
+pub fn update_message(id~ : Int32, Name) -> Message
+
+pub fn validate_doq_message(Message) -> Unit raise Refused
+
+pub fn verify_tsig(Message, Name, Bytes, TsigAlg, UInt64) -> Bool raise Refused
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -30,12 +56,44 @@ pub(all) suberror Refused {
   Exceeded(kind~ : String, limit~ : Int32, got~ : Int32)
 }
 pub impl Show for Refused
+pub impl @moonward.ErrorClassified for Refused
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct DnsCookie {
+  client : Bytes
+  server : Bytes
+}
+pub fn DnsCookie::new(Bytes, server? : Bytes) -> Self raise Refused
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EcsOption {
+  prefix : @moonip.Prefix
+  scope_prefix_len : Int32
+}
+pub fn EcsOption::new(@moonip.Prefix, scope_prefix_len? : Int32) -> Self raise Refused
+
 #derive(Eq, @debug.Debug)
 pub(all) struct EdnsOption {
   code : Int32
   data : Bytes
+}
+pub fn EdnsOption::decode_view(Self) -> EdnsView raise Refused
+
+#derive(Eq, @debug.Debug)
+pub(all) enum EdnsView {
+  Ecs(EcsOption)
+  Cookie(DnsCookie)
+  Padding(Int32)
+  Ede(ExtendedDnsError)
+  Raw(code~ : Int32, data~ : Bytes)
+}
+pub fn EdnsView::encode_option(Self) -> EdnsOption raise Refused
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ExtendedDnsError {
+  info_code : Int32
+  extra_text : String
 }
 
 #derive(Eq, @debug.Debug)
@@ -59,6 +117,15 @@ pub(all) struct Header {
 pub fn Header::query(id~ : Int32, rd? : Bool) -> Self
 
 #derive(Eq, @debug.Debug)
+pub(all) struct HostsTable {
+  entries : Map[String, Array[@moonip.Addr]]
+  reverse : Map[String, Array[String]]
+}
+pub fn HostsTable::lookup(Self, StringView) -> Array[@moonip.Addr]
+pub fn HostsTable::lookup_addr(Self, @moonip.Addr) -> Array[String]
+pub fn HostsTable::parse(StringView) -> Self
+
+#derive(Eq, @debug.Debug)
 pub(all) struct Limits {
   max_questions : Int32
   max_records : Int32
@@ -67,6 +134,9 @@ pub(all) struct Limits {
   max_frame_bytes : Int32
 }
 pub fn Limits::default() -> Self
+#callsite(autofill(loc))
+pub fn Limits::resolve(base? : Self, max_questions? : Int32, max_records? : Int32, max_name_wire_bytes? : Int32, max_pointer_hops? : Int32, max_frame_bytes? : Int32, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
+pub impl @moonknob.Mergeable for Limits
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Message {
@@ -102,7 +172,9 @@ pub(all) enum Opcode {
   Update
   Other(Int32)
 }
+#alias(of)
 pub fn Opcode::from_int(Int32) -> Self
+#alias(code)
 pub fn Opcode::to_int(Self) -> Int32
 
 #derive(Eq, @debug.Debug)
@@ -130,7 +202,9 @@ pub(all) enum RCode {
   BadVersOrSig
   Other(Int32)
 }
+#alias(of)
 pub fn RCode::from_int(Int32) -> Self
+#alias(code)
 pub fn RCode::to_int(Self) -> Int32
 
 #derive(Eq, @debug.Debug)
@@ -143,6 +217,10 @@ pub(all) enum RData {
   MX(preference~ : Int32, exchange~ : Name)
   TXT(Array[Bytes])
   SRV(priority~ : Int32, weight~ : Int32, port~ : Int32, target~ : Name)
+  NAPTR(order~ : Int32, preference~ : Int32, flags~ : Bytes, services~ : Bytes, regexp~ : Bytes, replacement~ : Name)
+  TLSA(cert_usage~ : Int32, selector~ : Int32, matching_type~ : Int32, cert_data~ : Bytes)
+  SSHFP(algorithm~ : Int32, fp_type~ : Int32, fingerprint~ : Bytes)
+  URI(priority~ : Int32, weight~ : Int32, target~ : Bytes)
   SOA(mname~ : Name, rname~ : Name, serial~ : UInt32, refresh~ : Int32, retry~ : Int32, expire~ : Int32, minimum~ : UInt32)
   OPT(udp_payload_size~ : Int32, extended_rcode~ : Int32, version~ : Int32, dnssec_ok~ : Bool, options~ : Array[EdnsOption])
   CAA(flags~ : Int32, tag~ : String, value~ : Bytes)
@@ -160,7 +238,9 @@ pub(all) enum RecordClass {
   ANY
   Unknown(Int32)
 }
+#alias(of)
 pub fn RecordClass::from_u16(Int32) -> Self
+#alias(code)
 pub fn RecordClass::to_u16(Self) -> Int32
 
 #derive(Eq, @debug.Debug)
@@ -174,15 +254,40 @@ pub(all) enum RecordType {
   TXT
   AAAA
   SRV
+  NAPTR
   OPT
+  DS
+  SSHFP
+  RRSIG
+  NSEC
+  DNSKEY
+  NSEC3
+  NSEC3PARAM
+  TLSA
   SVCB
   HTTPS
+  TSIG
   ANY
+  URI
   CAA
   Unknown(Int32)
 }
+#alias(of)
 pub fn RecordType::from_u16(Int32) -> Self
+#alias(code)
 pub fn RecordType::to_u16(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ResolvConf {
+  nameservers : Array[@moonip.Addr]
+  search : Array[String]
+  ndots : Int32
+  timeout : Int32
+  attempts : Int32
+}
+pub fn ResolvConf::default() -> Self
+pub fn ResolvConf::expand_names(Self, StringView) -> Array[String]
+pub fn ResolvConf::parse(StringView) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ResourceRecord {
@@ -193,16 +298,40 @@ pub(all) struct ResourceRecord {
   ttl : UInt32
   rdata : RData
 }
+pub fn ResourceRecord::to_zone_string(Self) -> String
 
 #derive(Eq, @debug.Debug)
 pub(all) struct SvcParam {
   key : Int32
   value : Bytes
 }
+pub fn SvcParam::decode_view(Self) -> SvcParamView raise Refused
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SvcParamView {
+  Mandatory(Array[Int32])
+  Alpn(Array[Bytes])
+  NoDefaultAlpn
+  Port(Int32)
+  Ipv4Hint(Array[@moonip.Addr])
+  Ech(Bytes)
+  Ipv6Hint(Array[@moonip.Addr])
+  DohPath(String)
+  UnknownParam(key~ : Int32, value~ : Bytes)
+}
+pub fn SvcParamView::encode_param(Self) -> SvcParam raise Refused
 
 type TcpFrameDecoder
 pub fn TcpFrameDecoder::new(limits? : Limits) -> Self
 pub fn TcpFrameDecoder::push(Self, BytesView) -> Array[Message] raise Refused
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TsigAlg {
+  HmacSha256
+  HmacSha384
+  HmacSha512
+}
+pub fn TsigAlg::to_name(Self) -> Name raise Refused
 
 // Type aliases
 

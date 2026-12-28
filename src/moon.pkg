@@ -1,5 +1,6 @@
 // Sans-IO DNS wire protocol codec covering RFC 1035 compression, EDNS0 OPT records,
-// mDNS QU/cache-flush bitpacking, bounded resource caps, and DoT/TCP framing.
+// mDNS QU/cache-flush bitpacking, bounded resource caps, DoT/DoH/DoQ framing, zone/hosts
+// parsers, and RFC 8945 TSIG / RFC 2136 UPDATE authentication.
 // Implements RFC 1035 Domain Names - Implementation and Specification:
 // https://www.rfc-editor.org/rfc/rfc1035
 
@@ -8,5 +9,9 @@ import {
   "moonbitstack/moonvar/slice",
   "moonbitstack/moonip",
   "moonbitstack/moonurl",
+  "moonbitstack/moonknob",
+  "moonbitstack/moonward",
+  "moonbitstack/mooncrypt/mac/hmac",
+  "moonbitstack/mooncrypt/hash/sha2",
   "moonbitlang/core/encoding/utf8",
 }

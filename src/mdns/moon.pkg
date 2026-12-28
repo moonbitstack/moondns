@@ -1,0 +1,10 @@
+// Sans-IO RFC 6762 mDNS and RFC 6763 DNS-SD service discovery state machines.
+
+import {
+  "moonbitstack/moondns",
+  "moonbitlang/core/encoding/utf8",
+}
+
+import {
+  "moonbitstack/moonip",
+} for "test"

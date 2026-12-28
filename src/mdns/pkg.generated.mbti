@@ -1,0 +1,55 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moondns/mdns"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moondns",
+}
+
+// Values
+pub fn mdns_announce(Array[@moondns.ResourceRecord]) -> @moondns.Message
+
+pub fn mdns_goodbye(Array[@moondns.ResourceRecord]) -> @moondns.Message
+
+pub fn mdns_probe(Array[@moondns.ResourceRecord]) -> @moondns.Message
+
+pub fn mdns_query(@moondns.Name, @moondns.RecordType, unicast_response? : Bool, known_answers? : Array[@moondns.ResourceRecord]) -> @moondns.Message
+
+pub fn parse_txt_kv(ArrayView[Bytes]) -> Map[String, String]
+
+pub fn resolve_probe_tie(@moondns.ResourceRecord, @moondns.ResourceRecord) -> ProbeTie
+
+pub fn suppress_known_answers(ArrayView[@moondns.ResourceRecord], ArrayView[@moondns.ResourceRecord]) -> Array[@moondns.ResourceRecord]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum ProbeTie {
+  WeWin
+  TheyWin
+  Identical
+}
+
+pub struct ServiceDirectory {
+  instances : Map[String, ServiceInstance]
+}
+pub fn ServiceDirectory::get(Self, @moondns.Name) -> ServiceInstance?
+pub fn ServiceDirectory::ingest(Self, @moondns.Message) -> Unit
+pub fn ServiceDirectory::list(Self) -> Array[ServiceInstance]
+pub fn ServiceDirectory::new() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ServiceInstance {
+  instance : @moondns.Name
+  service_type : @moondns.Name
+  target : @moondns.Name?
+  port : Int32
+  priority : Int32
+  weight : Int32
+  txt : Map[String, String]
+}
+
+// Type aliases
+
+// Traits

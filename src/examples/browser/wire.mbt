@@ -226,6 +226,28 @@ fn rdata_json(rdata : @moondns.RData) -> Json {
         "options": Json(opts),
       })
     }
+    @moondns.NAPTR(order~, preference~, replacement~, ..) =>
+      Json({
+        "kind": Json("NAPTR"),
+        "text": Json("\{order} \{preference} \{replacement.to_ascii()}"),
+      })
+    @moondns.TLSA(cert_usage~, selector~, matching_type~, cert_data~) =>
+      Json({
+        "kind": Json("TLSA"),
+        "text": Json("\{cert_usage} \{selector} \{matching_type}"),
+        "hex": Json(to_hex(cert_data[:])),
+      })
+    @moondns.SSHFP(algorithm~, fp_type~, fingerprint~) =>
+      Json({
+        "kind": Json("SSHFP"),
+        "text": Json("\{algorithm} \{fp_type}"),
+        "hex": Json(to_hex(fingerprint[:])),
+      })
+    @moondns.URI(priority~, weight~, target~) =>
+      Json({
+        "kind": Json("URI"),
+        "text": Json("\{priority} \{weight} \{label_text(target[:])}"),
+      })
     @moondns.Unknown(rtype~, data~) =>
       Json({
         "kind": Json("Unknown"),
@@ -389,11 +411,22 @@ fn rdata_caption(rtype : @moondns.RecordType) -> String {
     @moondns.MX => "MX preference + exchange"
     @moondns.TXT => "TXT character-strings"
     @moondns.SRV => "SRV priority, weight, port, target"
+    @moondns.NAPTR => "NAPTR rewrite rule"
     @moondns.SOA => "SOA mname, rname, timers"
     @moondns.OPT => "EDNS0 OPT payload"
+    @moondns.DS => "DNSSEC delegation signer"
+    @moondns.SSHFP => "SSHFP host fingerprint"
+    @moondns.RRSIG => "DNSSEC signature"
+    @moondns.NSEC => "DNSSEC next secure"
+    @moondns.DNSKEY => "DNSSEC public key"
+    @moondns.NSEC3 => "DNSSEC NSEC3 hash"
+    @moondns.NSEC3PARAM => "DNSSEC NSEC3 params"
+    @moondns.TLSA => "DANE TLSA certificate"
     @moondns.SVCB => "SVCB service binding"
     @moondns.HTTPS => "HTTPS / SVCB payload"
+    @moondns.TSIG => "TSIG transaction signature"
     @moondns.ANY => "ANY payload"
+    @moondns.URI => "URI target"
     @moondns.CAA => "CAA issuer policy"
     @moondns.Unknown(_) => "opaque RDATA"
   }

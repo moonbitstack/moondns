@@ -56,7 +56,7 @@
     <div>
       <span class="eyebrow">API reference</span>
       <h1 class="display">Every type,<br>signature, field.</h1>
-      <p class="lede">Generated from <code>pkg.generated.mbti</code> and the <code>///</code> doc comments in <code>src/</code>. There are <b>43</b> public entries across five bands; filter the index or jump straight to a name.</p>
+      <p class="lede">Generated from <code>pkg.generated.mbti</code> and the <code>///</code> doc comments in <code>src/</code>. There are <b>78</b> public entries across five bands; filter the index or jump straight to a name.</p>
     </div>
     <aside class="page-head-side">
       <b>Generated page</b>
@@ -70,7 +70,7 @@
         <span>Filter</span>
         <input id="api-filter" type="search" placeholder="type, method, field..." spellcheck="false" autocomplete="off" aria-label="Filter API entries">
       </label>
-      <p class="api-count"><b id="api-shown">43</b> of 43 entries</p>
+      <p class="api-count"><b id="api-shown">78</b> of 78 entries</p>
       <div class="api-band-link"><a class="api-band-title" href="#band-message">Messages and header</a><ul>
 <li><a href="#Message" data-api-link>Message</a></li>
 <li><a href="#Message-query" data-api-link>Message::query</a></li>
@@ -114,6 +114,7 @@
 <div class="api-band-link"><a class="api-band-title" href="#band-limits">Limits and refusals</a><ul>
 <li><a href="#Limits" data-api-link>Limits</a></li>
 <li><a href="#Limits-default" data-api-link>Limits::default</a></li>
+<li><a href="#Limits-resolve" data-api-link>Limits::resolve</a></li>
 <li><a href="#Refused" data-api-link>Refused</a></li>
 </ul></div>
 <div class="api-band-link"><a class="api-band-title" href="#band-framing">Stream framing</a><ul>
@@ -123,6 +124,44 @@
 <li><a href="#TcpFrameDecoder-push" data-api-link>TcpFrameDecoder::push</a></li>
 <li><a href="#encode_doh_query" data-api-link>encode_doh_query</a></li>
 <li><a href="#decode_doh_query" data-api-link>decode_doh_query</a></li>
+<li><a href="#validate_doq_message" data-api-link>validate_doq_message</a></li>
+<li><a href="#encode_doq_frame" data-api-link>encode_doq_frame</a></li>
+<li><a href="#decode_doq_frame" data-api-link>decode_doq_frame</a></li>
+</ul></div>
+<div class="api-band-link"><a class="api-band-title" href="#band-edns-svcb">EDNS0, SVCB, and ECH</a><ul>
+<li><a href="#EcsOption" data-api-link>EcsOption</a></li>
+<li><a href="#EcsOption-new" data-api-link>EcsOption::new</a></li>
+<li><a href="#DnsCookie" data-api-link>DnsCookie</a></li>
+<li><a href="#DnsCookie-new" data-api-link>DnsCookie::new</a></li>
+<li><a href="#ExtendedDnsError" data-api-link>ExtendedDnsError</a></li>
+<li><a href="#EdnsView" data-api-link>EdnsView</a></li>
+<li><a href="#EdnsView-encode_option" data-api-link>EdnsView::encode_option</a></li>
+<li><a href="#EdnsOption-decode_view" data-api-link>EdnsOption::decode_view</a></li>
+<li><a href="#pad_length_to_block" data-api-link>pad_length_to_block</a></li>
+<li><a href="#SvcParamView" data-api-link>SvcParamView</a></li>
+<li><a href="#SvcParamView-encode_param" data-api-link>SvcParamView::encode_param</a></li>
+<li><a href="#SvcParam-decode_view" data-api-link>SvcParam::decode_view</a></li>
+<li><a href="#extract_alpn" data-api-link>extract_alpn</a></li>
+<li><a href="#extract_ech" data-api-link>extract_ech</a></li>
+</ul></div>
+<div class="api-band-link"><a class="api-band-title" href="#band-zone-hosts-tsig">Zone files, hosts, and TSIG</a><ul>
+<li><a href="#parse_zone" data-api-link>parse_zone</a></li>
+<li><a href="#ResourceRecord-to_zone_string" data-api-link>ResourceRecord::to_zone_string</a></li>
+<li><a href="#HostsTable" data-api-link>HostsTable</a></li>
+<li><a href="#HostsTable-parse" data-api-link>HostsTable::parse</a></li>
+<li><a href="#HostsTable-lookup" data-api-link>HostsTable::lookup</a></li>
+<li><a href="#HostsTable-lookup_addr" data-api-link>HostsTable::lookup_addr</a></li>
+<li><a href="#ResolvConf" data-api-link>ResolvConf</a></li>
+<li><a href="#ResolvConf-default" data-api-link>ResolvConf::default</a></li>
+<li><a href="#ResolvConf-parse" data-api-link>ResolvConf::parse</a></li>
+<li><a href="#ResolvConf-expand_names" data-api-link>ResolvConf::expand_names</a></li>
+<li><a href="#TsigAlg" data-api-link>TsigAlg</a></li>
+<li><a href="#TsigAlg-to_name" data-api-link>TsigAlg::to_name</a></li>
+<li><a href="#sign_tsig" data-api-link>sign_tsig</a></li>
+<li><a href="#verify_tsig" data-api-link>verify_tsig</a></li>
+<li><a href="#update_message" data-api-link>update_message</a></li>
+<li><a href="#update_add_rr" data-api-link>update_add_rr</a></li>
+<li><a href="#update_delete_rrset" data-api-link>update_delete_rrset</a></li>
 </ul></div>
     </aside>
     <div class="api-body" id="api-body">
@@ -288,13 +327,13 @@
 <header class="api-entry-head"><span class="api-kind">enum</span><h3 class="api-name">RData</h3></header>
 <pre class="api-sig"><code>pub(all) enum RData {</code></pre>
 <p>Typed DNS resource record payload.</p>
-<ul class="api-members"><li><code class="api-member">A(@moonip.Addr)</code><span class="api-note">IPv4 address.</span></li><li><code class="api-member">AAAA(@moonip.Addr)</code><span class="api-note">IPv6 address.</span></li><li><code class="api-member">CNAME(Name)</code><span class="api-note">Canonical name target.</span></li><li><code class="api-member">NS(Name)</code><span class="api-note">Authoritative name server.</span></li><li><code class="api-member">PTR(Name)</code><span class="api-note">Pointer name for reverse lookup.</span></li><li><code class="api-member">MX(preference~ : Int32, exchange~ : Name)</code><span class="api-note">Mail exchange preference and host.</span></li><li><code class="api-member">TXT(Array[Bytes])</code><span class="api-note">One or more character-strings up to 255 bytes each.</span></li><li><code class="api-member">SRV(priority~ : Int32, weight~ : Int32, port~ : Int32, target~ : Name)</code><span class="api-note">Service location record.</span></li><li><code class="api-member">SOA(mname~ : Name, rname~ : Name, serial~ : UInt32, refresh~ : Int32, retry~ : Int32, expire~ : Int32, minimum~ : UInt32)</code><span class="api-note">Start of authority timers and names.</span></li><li><code class="api-member">OPT(udp_payload_size~ : Int32, extended_rcode~ : Int32, version~ : Int32, dnssec_ok~ : Bool, options~ : Array[EdnsOption])</code><span class="api-note">EDNS0 pseudo-record payload.</span></li><li><code class="api-member">CAA(flags~ : Int32, tag~ : String, value~ : Bytes)</code><span class="api-note">RFC 8659 Certification Authority Authorization.</span></li><li><code class="api-member">SVCB(priority~ : Int32, target~ : Name, params~ : Array[SvcParam])</code><span class="api-note">RFC 9460 Service Binding.</span></li><li><code class="api-member">HTTPS(priority~ : Int32, target~ : Name, params~ : Array[SvcParam])</code><span class="api-note">RFC 9460 HTTPS Service Binding.</span></li><li><code class="api-member">Unknown(rtype~ : Int32, data~ : Bytes)</code><span class="api-note">Opaque payload for unsupported types.</span></li></ul>
+<ul class="api-members"><li><code class="api-member">A(@moonip.Addr)</code><span class="api-note">IPv4 address.</span></li><li><code class="api-member">AAAA(@moonip.Addr)</code><span class="api-note">IPv6 address.</span></li><li><code class="api-member">CNAME(Name)</code><span class="api-note">Canonical name target.</span></li><li><code class="api-member">NS(Name)</code><span class="api-note">Authoritative name server.</span></li><li><code class="api-member">PTR(Name)</code><span class="api-note">Pointer name for reverse lookup.</span></li><li><code class="api-member">MX(preference~ : Int32, exchange~ : Name)</code><span class="api-note">Mail exchange preference and host.</span></li><li><code class="api-member">TXT(Array[Bytes])</code><span class="api-note">One or more character-strings up to 255 bytes each.</span></li><li><code class="api-member">SRV(priority~ : Int32, weight~ : Int32, port~ : Int32, target~ : Name)</code><span class="api-note">Service location record.</span></li><li><code class="api-member">NAPTR(order~ : Int32, preference~ : Int32, flags~ : Bytes, services~ : Bytes, regexp~ : Bytes, replacement~ : Name)</code><span class="api-note">RFC 3403 Naming Authority Pointer.</span></li><li><code class="api-member">TLSA(cert_usage~ : Int32, selector~ : Int32, matching_type~ : Int32, cert_data~ : Bytes)</code><span class="api-note">RFC 6698 DANE TLS Authentication.</span></li><li><code class="api-member">SSHFP(algorithm~ : Int32, fp_type~ : Int32, fingerprint~ : Bytes)</code><span class="api-note">RFC 4255 SSH Fingerprint.</span></li><li><code class="api-member">URI(priority~ : Int32, weight~ : Int32, target~ : Bytes)</code><span class="api-note">RFC 7553 URI resource record.</span></li><li><code class="api-member">SOA(mname~ : Name, rname~ : Name, serial~ : UInt32, refresh~ : Int32, retry~ : Int32, expire~ : Int32, minimum~ : UInt32)</code><span class="api-note">Start of authority timers and names.</span></li><li><code class="api-member">OPT(udp_payload_size~ : Int32, extended_rcode~ : Int32, version~ : Int32, dnssec_ok~ : Bool, options~ : Array[EdnsOption])</code><span class="api-note">EDNS0 pseudo-record payload.</span></li><li><code class="api-member">CAA(flags~ : Int32, tag~ : String, value~ : Bytes)</code><span class="api-note">RFC 8659 Certification Authority Authorization.</span></li><li><code class="api-member">SVCB(priority~ : Int32, target~ : Name, params~ : Array[SvcParam])</code><span class="api-note">RFC 9460 Service Binding.</span></li><li><code class="api-member">HTTPS(priority~ : Int32, target~ : Name, params~ : Array[SvcParam])</code><span class="api-note">RFC 9460 HTTPS Service Binding.</span></li><li><code class="api-member">Unknown(rtype~ : Int32, data~ : Bytes)</code><span class="api-note">Opaque payload for unsupported types.</span></li></ul>
 </article>
 <article class="api-entry api-enum" id="RecordType">
 <header class="api-entry-head"><span class="api-kind">enum</span><h3 class="api-name">RecordType</h3></header>
 <pre class="api-sig"><code>pub(all) enum RecordType {</code></pre>
 <p>DNS RR TYPE / QTYPE values.</p>
-<ul class="api-members"><li><code class="api-member">A</code></li><li><code class="api-member">NS</code></li><li><code class="api-member">CNAME</code></li><li><code class="api-member">SOA</code></li><li><code class="api-member">PTR</code></li><li><code class="api-member">MX</code></li><li><code class="api-member">TXT</code></li><li><code class="api-member">AAAA</code></li><li><code class="api-member">SRV</code></li><li><code class="api-member">OPT</code></li><li><code class="api-member">SVCB</code></li><li><code class="api-member">HTTPS</code></li><li><code class="api-member">ANY</code></li><li><code class="api-member">CAA</code></li><li><code class="api-member">Unknown(Int32)</code></li></ul>
+<ul class="api-members"><li><code class="api-member">A</code></li><li><code class="api-member">NS</code></li><li><code class="api-member">CNAME</code></li><li><code class="api-member">SOA</code></li><li><code class="api-member">PTR</code></li><li><code class="api-member">MX</code></li><li><code class="api-member">TXT</code></li><li><code class="api-member">AAAA</code></li><li><code class="api-member">SRV</code></li><li><code class="api-member">NAPTR</code></li><li><code class="api-member">OPT</code></li><li><code class="api-member">DS</code></li><li><code class="api-member">SSHFP</code></li><li><code class="api-member">RRSIG</code></li><li><code class="api-member">NSEC</code></li><li><code class="api-member">DNSKEY</code></li><li><code class="api-member">NSEC3</code></li><li><code class="api-member">NSEC3PARAM</code></li><li><code class="api-member">TLSA</code></li><li><code class="api-member">SVCB</code></li><li><code class="api-member">HTTPS</code></li><li><code class="api-member">TSIG</code></li><li><code class="api-member">ANY</code></li><li><code class="api-member">URI</code></li><li><code class="api-member">CAA</code></li><li><code class="api-member">Unknown(Int32)</code></li></ul>
 </article>
 <article class="api-entry api-method api-method-entry" id="RecordType-to_u16">
 <header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">RecordType::to_u16</h3></header>
@@ -353,10 +392,16 @@
 <p>Conservative bounds matching RFC 1035 and bounded TCP framing defaults.</p>
 
 </article>
+<article class="api-entry api-method api-method-entry" id="Limits-resolve">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">Limits::resolve</h3></header>
+<pre class="api-sig"><code>pub fn Limits::resolve( base~ : Limits = Limits::default(), max_questions? : Int32, max_records? : Int32, max_name_wire_bytes? : Int32, max_pointer_hops? : Int32, max_frame_bytes? : Int32, wins~ : @moonknob.Wins = @moonknob.Extra, clash~ : @moonknob.OnClash[Limits] = @moonknob.Ignore, loc~ : SourceLoc, ) -&gt; Limits</code></pre>
+<p>Three-layer <code>@moonknob</code> merge for <code>Limits</code>: base preset -&gt; optional record -&gt; flat field overrides.</p>
+
+</article>
 <article class="api-entry api-suberror" id="Refused">
 <header class="api-entry-head"><span class="api-kind">suberror</span><h3 class="api-name">Refused</h3></header>
 <pre class="api-sig"><code>pub(all) suberror Refused {</code></pre>
-<p>Why a DNS wire packet, domain name, or framing operation was refused.</p>
+<p>Why a DNS wire packet, domain name, zone, or framing operation was refused.</p>
 <ul class="api-members"><li><code class="api-member">Truncated(offset~ : Int32, need~ : Int32, avail~ : Int32)</code><span class="api-note">Wire input ended before expected field completed.</span></li><li><code class="api-member">CompressionLoop(offset~ : Int32, target~ : Int32)</code><span class="api-note">Name pointer targeted an equal or already-visited location.</span></li><li><code class="api-member">ForwardPointer(offset~ : Int32, target~ : Int32)</code><span class="api-note">Name pointer pointed forward rather than strictly backward.</span></li><li><code class="api-member">LabelTooLong(Int32)</code><span class="api-note">Single DNS label exceeded 63 wire octets.</span></li><li><code class="api-member">NameTooLong(Int32)</code><span class="api-note">Total encoded DNS name exceeded 255 wire octets.</span></li><li><code class="api-member">InvalidDomain(String)</code><span class="api-note">Domain syntax or reserved label tag bits were malformed.</span></li><li><code class="api-member">InvalidRData(rtype~ : Int32, reason~ : String)</code><span class="api-note">Record payload length or encoding did not match record type.</span></li><li><code class="api-member">TrailingBytes(Int32)</code><span class="api-note">Unexpected trailing bytes followed a decoded DNS message.</span></li><li><code class="api-member">Exceeded(kind~ : String, limit~ : Int32, got~ : Int32)</code><span class="api-note">Real-time question, record, pointer-hop, or frame limit exceeded.</span></li></ul>
 </article>
 </section>
@@ -396,6 +441,216 @@
 <header class="api-entry-head"><span class="api-kind">fn</span><h3 class="api-name">decode_doh_query</h3></header>
 <pre class="api-sig"><code>pub fn decode_doh_query( param : StringView, limits~ : Limits = Limits::default(), ) -&gt; Message raise Refused</code></pre>
 <p>Decode an RFC 8484 §6 DNS-over-HTTPS GET <code>dns=</code> query parameter (unpadded URL-safe Base64) back into a validated DNS <code>Message</code>.</p>
+
+</article>
+<article class="api-entry api-fn" id="validate_doq_message">
+<header class="api-entry-head"><span class="api-kind">fn</span><h3 class="api-name">validate_doq_message</h3></header>
+<pre class="api-sig"><code>pub fn validate_doq_message(msg : Message) -&gt; Unit raise Refused</code></pre>
+<p>Validate RFC 9250 §4.2.1 DoQ message invariants: <code>id == 0</code> and no <code>edns-tcp-keepalive</code> (code 11).</p>
+
+</article>
+<article class="api-entry api-fn" id="encode_doq_frame">
+<header class="api-entry-head"><span class="api-kind">fn</span><h3 class="api-name">encode_doq_frame</h3></header>
+<pre class="api-sig"><code>pub fn encode_doq_frame( msg : Message, compress~ : Bool = true, ) -&gt; Bytes raise Refused</code></pre>
+<p>Encode a single-stream RFC 9250 DNS-over-QUIC frame (2-byte big-endian length prefix, enforcing <code>id == 0</code> and forbidding <code>edns-tcp-keepalive</code>).</p>
+
+</article>
+<article class="api-entry api-fn" id="decode_doq_frame">
+<header class="api-entry-head"><span class="api-kind">fn</span><h3 class="api-name">decode_doq_frame</h3></header>
+<pre class="api-sig"><code>pub fn decode_doq_frame( frame : BytesView, limits~ : Limits = Limits::default(), ) -&gt; Message raise Refused</code></pre>
+<p>Decode a single-stream RFC 9250 DNS-over-QUIC frame and verify DoQ invariants.</p>
+
+</article>
+</section>
+<section class="api-band" id="band-edns-svcb" data-band>
+<header class="api-band-head"><span class="api-band-rule"></span><h2>EDNS0, SVCB, and ECH</h2><p>Typed views and encoders for EDNS0 options (ECS, DNS Cookie, Padding, Extended DNS Errors) and SVCB/HTTPS parameters including ALPN and ECH.</p></header>
+<article class="api-entry api-struct" id="EcsOption">
+<header class="api-entry-head"><span class="api-kind">struct</span><h3 class="api-name">EcsOption</h3></header>
+<pre class="api-sig"><code>pub(all) struct EcsOption {</code></pre>
+<p>RFC 7871 EDNS0 Client Subnet (ECS) option.</p>
+<ul class="api-members"><li><code class="api-member">prefix : @moonip.Prefix</code><span class="api-note">Masked client network prefix (host bits zeroed per RFC 7871 §6).</span></li><li><code class="api-member">scope_prefix_len : Int32</code><span class="api-note">Scope prefix length returned by responder (0 in queries).</span></li></ul>
+</article>
+<article class="api-entry api-method api-method-entry" id="EcsOption-new">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">EcsOption::new</h3></header>
+<pre class="api-sig"><code>pub fn EcsOption::new( prefix : @moonip.Prefix, scope_prefix_len~ : Int32 = 0, ) -&gt; EcsOption raise Refused</code></pre>
+<p>Construct a normalized <code>EcsOption</code> with host bits masked off.</p>
+
+</article>
+<article class="api-entry api-struct" id="DnsCookie">
+<header class="api-entry-head"><span class="api-kind">struct</span><h3 class="api-name">DnsCookie</h3></header>
+<pre class="api-sig"><code>pub(all) struct DnsCookie {</code></pre>
+<p>RFC 7873 DNS Cookie option (8-byte client cookie + optional 8..32-byte server cookie).</p>
+<ul class="api-members"><li><code class="api-member">client : Bytes</code><span class="api-note">Exactly 8 bytes.</span></li><li><code class="api-member">server : Bytes</code><span class="api-note">Empty or 8..32 bytes.</span></li></ul>
+</article>
+<article class="api-entry api-method api-method-entry" id="DnsCookie-new">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">DnsCookie::new</h3></header>
+<pre class="api-sig"><code>pub fn DnsCookie::new( client : Bytes, server~ : Bytes = b"", ) -&gt; DnsCookie raise Refused</code></pre>
+<p>Construct a validated RFC 7873 <code>DnsCookie</code>.</p>
+
+</article>
+<article class="api-entry api-struct" id="ExtendedDnsError">
+<header class="api-entry-head"><span class="api-kind">struct</span><h3 class="api-name">ExtendedDnsError</h3></header>
+<pre class="api-sig"><code>pub(all) struct ExtendedDnsError {</code></pre>
+<p>RFC 8914 Extended DNS Error (EDE) option.</p>
+<ul class="api-members"><li><code class="api-member">info_code : Int32</code><span class="api-note">Sixteen-bit IANA EDE info code (0..65535).</span></li><li><code class="api-member">extra_text : String</code><span class="api-note">Optional UTF-8 diagnostic text.</span></li></ul>
+</article>
+<article class="api-entry api-enum" id="EdnsView">
+<header class="api-entry-head"><span class="api-kind">enum</span><h3 class="api-name">EdnsView</h3></header>
+<pre class="api-sig"><code>pub(all) enum EdnsView {</code></pre>
+<p>Strongly typed EDNS0 option view with open <code>Raw</code> escape hatch.</p>
+<ul class="api-members"><li><code class="api-member">Ecs(EcsOption)</code><span class="api-note">Option code 8 (RFC 7871).</span></li><li><code class="api-member">Cookie(DnsCookie)</code><span class="api-note">Option code 10 (RFC 7873).</span></li><li><code class="api-member">Padding(Int32)</code><span class="api-note">Option code 12 (RFC 7830): length in zero bytes.</span></li><li><code class="api-member">Ede(ExtendedDnsError)</code><span class="api-note">Option code 15 (RFC 8914).</span></li><li><code class="api-member">Raw(code~ : Int32, data~ : Bytes)</code><span class="api-note">Open escape hatch for unknown/extension options.</span></li></ul>
+</article>
+<article class="api-entry api-method api-method-entry" id="EdnsView-encode_option">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">EdnsView::encode_option</h3></header>
+<pre class="api-sig"><code>pub fn EdnsView::encode_option(self : EdnsView) -&gt; EdnsOption raise Refused</code></pre>
+<p>Encode a typed <code>EdnsView</code> into a raw wire <code>EdnsOption</code>.</p>
+
+</article>
+<article class="api-entry api-method api-method-entry" id="EdnsOption-decode_view">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">EdnsOption::decode_view</h3></header>
+<pre class="api-sig"><code>pub fn EdnsOption::decode_view(self : EdnsOption) -&gt; EdnsView raise Refused</code></pre>
+<p>Decode a raw <code>EdnsOption</code> TLV into its strongly typed <code>EdnsView</code>.</p>
+
+</article>
+<article class="api-entry api-fn" id="pad_length_to_block">
+<header class="api-entry-head"><span class="api-kind">fn</span><h3 class="api-name">pad_length_to_block</h3></header>
+<pre class="api-sig"><code>pub fn pad_length_to_block(msg_len : Int32, block_size : Int32) -&gt; Int32</code></pre>
+<p>Compute the RFC 7830 padding option payload length needed so that a message of <code>msg_len</code> bytes (plus 4-byte option TLV header) aligns to a multiple of <code>block_size</code>.</p>
+
+</article>
+<article class="api-entry api-enum" id="SvcParamView">
+<header class="api-entry-head"><span class="api-kind">enum</span><h3 class="api-name">SvcParamView</h3></header>
+<pre class="api-sig"><code>pub(all) enum SvcParamView {</code></pre>
+<p>Strongly typed RFC 9460 / RFC 9461 SvcParam view.</p>
+<ul class="api-members"><li><code class="api-member">Mandatory(Array[Int32])</code><span class="api-note">Key 0: mandatory SvcParamKey list.</span></li><li><code class="api-member">Alpn(Array[Bytes])</code><span class="api-note">Key 1: ordered ALPN protocol IDs (e.g. <code>h3</code>, <code>h2</code>).</span></li><li><code class="api-member">NoDefaultAlpn</code></li><li><code class="api-member">Port(Int32)</code><span class="api-note">Key 3: alternative port number.</span></li><li><code class="api-member">Ipv4Hint(Array[@moonip.Addr])</code><span class="api-note">Key 4: IPv4 address hints.</span></li><li><code class="api-member">Ech(Bytes)</code><span class="api-note">Key 5: TLS Encrypted Client Hello EchConfigList.</span></li><li><code class="api-member">Ipv6Hint(Array[@moonip.Addr])</code><span class="api-note">Key 6: IPv6 address hints.</span></li><li><code class="api-member">DohPath(String)</code><span class="api-note">Key 7 (RFC 9461): DoH URI template.</span></li><li><code class="api-member">UnknownParam(key~ : Int32, value~ : Bytes)</code><span class="api-note">Open escape hatch for extension keys.</span></li></ul>
+</article>
+<article class="api-entry api-method api-method-entry" id="SvcParamView-encode_param">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">SvcParamView::encode_param</h3></header>
+<pre class="api-sig"><code>pub fn SvcParamView::encode_param( self : SvcParamView, ) -&gt; SvcParam raise Refused</code></pre>
+<p>Encode a typed <code>SvcParamView</code> back into a raw wire <code>SvcParam</code>.</p>
+
+</article>
+<article class="api-entry api-method api-method-entry" id="SvcParam-decode_view">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">SvcParam::decode_view</h3></header>
+<pre class="api-sig"><code>pub fn SvcParam::decode_view(self : SvcParam) -&gt; SvcParamView raise Refused</code></pre>
+<p>Decode a raw <code>SvcParam</code> TLV entry into its strongly typed RFC 9460/9461 view.</p>
+
+</article>
+<article class="api-entry api-fn" id="extract_alpn">
+<header class="api-entry-head"><span class="api-kind">fn</span><h3 class="api-name">extract_alpn</h3></header>
+<pre class="api-sig"><code>pub fn extract_alpn(params : ArrayView[SvcParam]) -&gt; Array[Bytes] raise Refused</code></pre>
+<p>Extract the ordered ALPN protocol IDs from an <code>SVCB</code>/<code>HTTPS</code> param list.</p>
+
+</article>
+<article class="api-entry api-fn" id="extract_ech">
+<header class="api-entry-head"><span class="api-kind">fn</span><h3 class="api-name">extract_ech</h3></header>
+<pre class="api-sig"><code>pub fn extract_ech(params : ArrayView[SvcParam]) -&gt; Bytes?</code></pre>
+<p>Extract the raw RFC 9460 <code>ech</code> (<code>EchConfigList</code>) bytes from an <code>SVCB</code>/<code>HTTPS</code> param list.</p>
+
+</article>
+</section>
+<section class="api-band" id="band-zone-hosts-tsig" data-band>
+<header class="api-band-head"><span class="api-band-rule"></span><h2>Zone files, hosts, and TSIG</h2><p>Master zone file parsing and formatting, local hosts and resolv.conf tables, RFC 2136 dynamic updates, and HMAC TSIG authentication.</p></header>
+<article class="api-entry api-fn" id="parse_zone">
+<header class="api-entry-head"><span class="api-kind">fn</span><h3 class="api-name">parse_zone</h3></header>
+<pre class="api-sig"><code>pub fn parse_zone( text : StringView, origin~ : Name = Name::root(), default_ttl~ : UInt32 = 3600U, ) -&gt; Array[ResourceRecord] raise Refused</code></pre>
+<p>Parse an RFC 1035 §5 Master Zone file into <code>Array[ResourceRecord]</code>.</p>
+
+</article>
+<article class="api-entry api-method api-method-entry" id="ResourceRecord-to_zone_string">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">ResourceRecord::to_zone_string</h3></header>
+<pre class="api-sig"><code>pub fn ResourceRecord::to_zone_string(self : ResourceRecord) -&gt; String</code></pre>
+<p>Format a <code>ResourceRecord</code> as a single RFC 1035 §5 Master Zone line.</p>
+
+</article>
+<article class="api-entry api-struct" id="HostsTable">
+<header class="api-entry-head"><span class="api-kind">struct</span><h3 class="api-name">HostsTable</h3></header>
+<pre class="api-sig"><code>pub(all) struct HostsTable {</code></pre>
+<p>Pure zero-I/O <code>/etc/hosts</code> lookup table supporting IPv4, IPv6 (with <code>%zone</code>), inline <code>#</code> comments, forward lookup, and reverse lookup.</p>
+<ul class="api-members"><li><code class="api-member">entries : Map[String, Array[@moonip.Addr]]</code><span class="api-note">Lowercase hostname -&gt; addresses.</span></li><li><code class="api-member">reverse : Map[String, Array[String]]</code><span class="api-note">Canonical IP string -&gt; hostnames.</span></li></ul>
+</article>
+<article class="api-entry api-method api-method-entry" id="HostsTable-parse">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">HostsTable::parse</h3></header>
+<pre class="api-sig"><code>pub fn HostsTable::parse(text : StringView) -&gt; HostsTable</code></pre>
+<p>Parse <code>/etc/hosts</code> text into a <code>HostsTable</code>.</p>
+
+</article>
+<article class="api-entry api-method api-method-entry" id="HostsTable-lookup">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">HostsTable::lookup</h3></header>
+<pre class="api-sig"><code>pub fn HostsTable::lookup( self : HostsTable, host : StringView, ) -&gt; Array[@moonip.Addr]</code></pre>
+<p>Forward lookup returning all IP addresses mapped to <code>host</code>.</p>
+
+</article>
+<article class="api-entry api-method api-method-entry" id="HostsTable-lookup_addr">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">HostsTable::lookup_addr</h3></header>
+<pre class="api-sig"><code>pub fn HostsTable::lookup_addr( self : HostsTable, addr : @moonip.Addr, ) -&gt; Array[String]</code></pre>
+<p>Reverse lookup returning hostnames mapped to <code>addr</code>.</p>
+
+</article>
+<article class="api-entry api-struct" id="ResolvConf">
+<header class="api-entry-head"><span class="api-kind">struct</span><h3 class="api-name">ResolvConf</h3></header>
+<pre class="api-sig"><code>pub(all) struct ResolvConf {</code></pre>
+<p>Pure zero-I/O <code>/etc/resolv.conf</code> configuration.</p>
+<ul class="api-members"><li><code class="api-member">nameservers : Array[@moonip.Addr]</code><span class="api-note">Configured resolver addresses.</span></li><li><code class="api-member">search : Array[String]</code><span class="api-note">Search domains (populated from <code>search</code> or <code>domain</code>).</span></li><li><code class="api-member">ndots : Int32</code><span class="api-note">Minimum dot count before querying name as-is (default 1).</span></li><li><code class="api-member">timeout : Int32</code><span class="api-note">Per-query timeout in seconds (default 5).</span></li><li><code class="api-member">attempts : Int32</code><span class="api-note">Retry count per nameserver (default 2).</span></li></ul>
+</article>
+<article class="api-entry api-method api-method-entry" id="ResolvConf-default">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">ResolvConf::default</h3></header>
+<pre class="api-sig"><code>pub fn ResolvConf::default() -&gt; ResolvConf</code></pre>
+<p>Default POSIX resolver parameters.</p>
+
+</article>
+<article class="api-entry api-method api-method-entry" id="ResolvConf-parse">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">ResolvConf::parse</h3></header>
+<pre class="api-sig"><code>pub fn ResolvConf::parse(text : StringView) -&gt; ResolvConf</code></pre>
+<p>Parse <code>/etc/resolv.conf</code> text into a <code>ResolvConf</code>.</p>
+
+</article>
+<article class="api-entry api-method api-method-entry" id="ResolvConf-expand_names">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">ResolvConf::expand_names</h3></header>
+<pre class="api-sig"><code>pub fn ResolvConf::expand_names( self : ResolvConf, name : StringView, ) -&gt; Array[String]</code></pre>
+<p>Expand <code>name</code> into candidate query names according to <code>ndots</code> and <code>search</code>.</p>
+
+</article>
+<article class="api-entry api-enum" id="TsigAlg">
+<header class="api-entry-head"><span class="api-kind">enum</span><h3 class="api-name">TsigAlg</h3></header>
+<pre class="api-sig"><code>pub(all) enum TsigAlg {</code></pre>
+<p>Supported RFC 8945 TSIG HMAC algorithms.</p>
+<ul class="api-members"><li><code class="api-member">HmacSha256</code></li><li><code class="api-member">HmacSha384</code></li><li><code class="api-member">HmacSha512</code></li></ul>
+</article>
+<article class="api-entry api-method api-method-entry" id="TsigAlg-to_name">
+<header class="api-entry-head"><span class="api-kind">method</span><h3 class="api-name">TsigAlg::to_name</h3></header>
+<pre class="api-sig"><code>pub fn TsigAlg::to_name(self : TsigAlg) -&gt; Name raise Refused</code></pre>
+<p>Canonical DNS algorithm name for <code>TsigAlg</code>.</p>
+
+</article>
+<article class="api-entry api-fn" id="sign_tsig">
+<header class="api-entry-head"><span class="api-kind">fn</span><h3 class="api-name">sign_tsig</h3></header>
+<pre class="api-sig"><code>pub fn sign_tsig( msg : Message, key_name : Name, secret : Bytes, alg : TsigAlg, time_signed : UInt64, fudge~ : Int32 = 300, ) -&gt; Message raise Refused</code></pre>
+<p>Sign a DNS <code>Message</code> by appending an RFC 8945 <code>TSIG</code> record to <code>additionals</code>.</p>
+
+</article>
+<article class="api-entry api-fn" id="verify_tsig">
+<header class="api-entry-head"><span class="api-kind">fn</span><h3 class="api-name">verify_tsig</h3></header>
+<pre class="api-sig"><code>pub fn verify_tsig( msg : Message, key_name : Name, secret : Bytes, alg : TsigAlg, now_secs : UInt64, ) -&gt; Bool raise Refused</code></pre>
+<p>Verify the trailing RFC 8945 <code>TSIG</code> record on <code>msg</code> against <code>secret</code>, <code>alg</code>, and <code>now_secs</code>.</p>
+
+</article>
+<article class="api-entry api-fn" id="update_message">
+<header class="api-entry-head"><span class="api-kind">fn</span><h3 class="api-name">update_message</h3></header>
+<pre class="api-sig"><code>pub fn update_message(id~ : Int32, zone : Name) -&gt; Message</code></pre>
+<p>Build an RFC 2136 Dynamic DNS <code>UPDATE</code> message for <code>zone</code>.</p>
+
+</article>
+<article class="api-entry api-fn" id="update_add_rr">
+<header class="api-entry-head"><span class="api-kind">fn</span><h3 class="api-name">update_add_rr</h3></header>
+<pre class="api-sig"><code>pub fn update_add_rr(msg : Message, rr : ResourceRecord) -&gt; Message</code></pre>
+<p>Append an RR addition to an RFC 2136 Dynamic DNS <code>UPDATE</code> message.</p>
+
+</article>
+<article class="api-entry api-fn" id="update_delete_rrset">
+<header class="api-entry-head"><span class="api-kind">fn</span><h3 class="api-name">update_delete_rrset</h3></header>
+<pre class="api-sig"><code>pub fn update_delete_rrset( msg : Message, name : Name, rtype : RecordType, ) -&gt; Message</code></pre>
+<p>Append an RRset deletion (<code>CLASS = ANY, TTL = 0, RDLENGTH = 0</code>) to an RFC 2136 <code>UPDATE</code>.</p>
 
 </article>
 </section>

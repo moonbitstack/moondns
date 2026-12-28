@@ -1,0 +1,7 @@
+// Sans-IO stub resolver (Bailiwick glue filtering, CNAME chase, TC upgrade, negative TTL)
+// and RFC 6724 / RFC 8305 Happy Eyeballs v2 dual-stack race state machines.
+
+import {
+  "moonbitstack/moondns",
+  "moonbitstack/moonip",
+}
