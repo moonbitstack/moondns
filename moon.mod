@@ -1,14 +1,14 @@
 name = "moonbitstack/moondns"
 
-version = "0.4.0"
+version = "0.5.0"
 
 import {
   "moonbitstack/moonvar@0.6.0",
-  "moonbitstack/moonip@0.4.0",
-  "moonbitstack/moonurl@0.5.0",
-  "moonbitstack/moonknob@0.5.0",
-  "moonbitstack/moonward@0.5.0",
-  "moonbitstack/mooncrypt@0.9.0",
+  "moonbitstack/moonip@0.5.0",
+  "moonbitstack/moonurl@0.5.1",
+  "moonbitstack/moonknob@0.5.1",
+  "moonbitstack/moonward@0.5.1",
+  "moonbitstack/mooncrypt@0.9.1",
 }
 
 readme = "README.md"
